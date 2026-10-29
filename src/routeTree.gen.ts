@@ -22,6 +22,7 @@ import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedSquadRouteImport } from './routes/_authenticated/squad'
 import { Route as AuthenticatedTrainingSessionsRouteImport } from './routes/_authenticated/training-sessions'
+import { Route as AuthenticatedAthletesAthleteIdRouteImport } from './routes/_authenticated/athletes_.$athleteId'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -92,6 +93,12 @@ const AuthenticatedTrainingSessionsRoute =
     path: '/training-sessions',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAthletesAthleteIdRoute =
+  AuthenticatedAthletesAthleteIdRouteImport.update({
+    id: '/athletes_/$athleteId',
+    path: '/athletes/$athleteId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/squad': typeof AuthenticatedSquadRoute
   '/training-sessions': typeof AuthenticatedTrainingSessionsRoute
+  '/athletes/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
@@ -120,6 +128,7 @@ export interface FileRoutesByTo {
   '/squad': typeof AuthenticatedSquadRoute
   '/training-sessions': typeof AuthenticatedTrainingSessionsRoute
   '/': typeof AuthenticatedIndexRoute
+  '/athletes/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -136,6 +145,7 @@ export interface FileRoutesById {
   '/_authenticated/squad': typeof AuthenticatedSquadRoute
   '/_authenticated/training-sessions': typeof AuthenticatedTrainingSessionsRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/athletes_/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/squad'
     | '/training-sessions'
+    | '/athletes/$athleteId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/squad'
     | '/training-sessions'
     | '/'
+    | '/athletes/$athleteId'
   id:
     | '__root__'
     | '/_authenticated'
@@ -181,6 +193,7 @@ export interface FileRouteTypes {
     | '/_authenticated/squad'
     | '/_authenticated/training-sessions'
     | '/_authenticated/'
+    | '/_authenticated/athletes_/$athleteId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -281,6 +294,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTrainingSessionsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/athletes_/$athleteId': {
+      id: '/_authenticated/athletes_/$athleteId'
+      path: '/athletes/$athleteId'
+      fullPath: '/athletes/$athleteId'
+      preLoaderRoute: typeof AuthenticatedAthletesAthleteIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -296,6 +316,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSquadRoute: typeof AuthenticatedSquadRoute
   AuthenticatedTrainingSessionsRoute: typeof AuthenticatedTrainingSessionsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedAthletesAthleteIdRoute: typeof AuthenticatedAthletesAthleteIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -310,6 +331,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSquadRoute: AuthenticatedSquadRoute,
   AuthenticatedTrainingSessionsRoute: AuthenticatedTrainingSessionsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedAthletesAthleteIdRoute: AuthenticatedAthletesAthleteIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

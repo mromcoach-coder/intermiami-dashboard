@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Shirt } from "lucide-react";
 import { Avatar } from "@/components/AppShell";
@@ -48,13 +48,15 @@ function SquadPage() {
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {list.map((a) => (
-            <li key={a.id} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
+            <li key={a.id}>
+              <Link to="/athletes/$athleteId" params={{ athleteId: a.id }} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3 hover:border-primary">
               <Avatar name={a.full_name} photoUrl={a.photo_url} className="h-11 w-11 text-sm sm:h-12 sm:w-12" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold text-foreground">{a.full_name}</p>
                 <p className="text-xs text-muted-foreground">{a.position ?? "Position not listed"}</p>
               </div>
               <span className="font-display text-lg font-bold text-primary-strong">{a.jersey_number != null ? `#${a.jersey_number}` : "—"}</span>
+            </Link>
             </li>
           ))}
         </ul>
