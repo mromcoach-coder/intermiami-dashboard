@@ -36,12 +36,12 @@ export function RecoveryScreen({
 
   function retry() {
     // A code file the browser never fetched only comes back on a fresh load.
-    if (staleCopy || !reset || router == null) {
-      reloadApp();
+    if (reset && !staleCopy) {
+      if (router != null) void router.invalidate();
+      reset();
       return;
     }
-    void router.invalidate();
-    reset();
+    reloadApp();
   }
 
   return (
