@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Users } from "lucide-react";
 import { Avatar } from "@/components/AppShell";
@@ -36,7 +36,8 @@ function Page() {
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {data.map((a) => (
-            <li key={a.id} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
+            <li key={a.id}>
+              <Link to="/athletes/$athleteId" params={{ athleteId: a.id }} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 hover:border-primary">
               <Avatar name={a.full_name} photoUrl={a.photo_url} className="h-24 w-24 text-2xl sm:h-28 sm:w-28" />
               <div className="min-w-0">
                 <p className="font-display text-2xl font-bold text-primary-strong">{a.jersey_number != null ? `#${a.jersey_number}` : "—"}</p>
@@ -44,6 +45,7 @@ function Page() {
                 <p className="text-sm text-muted-foreground">{a.position ?? "Position not listed"}</p>
                 <p className="text-xs text-muted-foreground">{a.team}</p>
               </div>
+            </Link>
             </li>
           ))}
         </ul>
