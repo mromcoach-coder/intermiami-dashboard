@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Lock } from "lucide-react";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/AppShell";
+import { NotFoundScreen, RecoveryScreen } from "@/components/RecoveryScreen";
 import { useMe } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { athletesQuery, fmtDate, PHASES, PLAN_STATUS, SESSION_STATUS, SESSION_TYPES } from "@/lib/data";
