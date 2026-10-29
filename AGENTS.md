@@ -9,4 +9,5 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Navigation items live in src/lib/nav.ts and the shared shell (header + slide-out sidebar, 430px frame) in src/components/AppShell.tsx, wrapped around <Outlet /> in __root; one route file per nav item. Why: single source for menu and page titles.
+- Navigation items live in src/lib/nav.ts; the shell (fixed sidebar on lg+, drawer below) is src/components/AppShell.tsx, rendered by src/routes/_authenticated/route.tsx. All app pages live under src/routes/_authenticated/; /auth is the only public page. Why: one gate and one menu source.
+- Roles live in public.user_roles; RLS uses is_staff()/my_athlete_id() security-definer helpers. Staff (coach, sc_coach, physio) manage everything; athletes read only their own rows. Roster (athletes) is separate from clinical tables. Why: permissions enforced in the database, not just UI.
