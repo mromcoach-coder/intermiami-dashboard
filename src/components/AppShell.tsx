@@ -11,7 +11,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <div className="min-h-screen bg-sidebar">
+    <div className="min-h-screen bg-muted">
       <div className="relative mx-auto flex min-h-screen w-full max-w-[430px] flex-col overflow-hidden bg-background">
         <header className="fixed top-0 z-20 flex h-14 w-full max-w-[430px] items-center justify-between border-b border-border bg-background px-4">
           <div className="flex items-center gap-3">
@@ -44,14 +44,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         <aside
           aria-label="Main navigation"
           className={`fixed top-0 z-40 h-full w-72 bg-sidebar text-sidebar-foreground transition-transform duration-200 ${
-            open ? "translate-x-0" : "-translate-x-[110%]"
+            open ? "visible translate-x-0" : "invisible -translate-x-[110%]"
           }`}
           style={{ left: "max(0px, calc(50% - 215px))" }}
         >
           <div className="flex h-14 items-center justify-between border-b border-sidebar-border px-4">
             <span className="flex items-center gap-2 font-display text-sm font-extrabold">
               <AppMark className="h-7 w-7" />
-              Football Rehab <span className="text-primary">&amp; Performance</span>
+              <span>Football Rehab <span className="text-primary">&amp; Performance</span></span>
             </span>
             <button
               type="button"
