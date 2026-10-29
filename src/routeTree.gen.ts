@@ -20,6 +20,7 @@ import { Route as AuthenticatedPilatesRecoveryRouteImport } from './routes/_auth
 import { Route as AuthenticatedRehabilitationPlansRouteImport } from './routes/_authenticated/rehabilitation-plans'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedSquadRouteImport } from './routes/_authenticated/squad'
 import { Route as AuthenticatedTrainingSessionsRouteImport } from './routes/_authenticated/training-sessions'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -80,6 +81,11 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSquadRoute = AuthenticatedSquadRouteImport.update({
+  id: '/squad',
+  path: '/squad',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedTrainingSessionsRoute =
   AuthenticatedTrainingSessionsRouteImport.update({
     id: '/training-sessions',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/squad': typeof AuthenticatedSquadRoute
   '/training-sessions': typeof AuthenticatedTrainingSessionsRoute
 }
 export interface FileRoutesByTo {
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/squad': typeof AuthenticatedSquadRoute
   '/training-sessions': typeof AuthenticatedTrainingSessionsRoute
   '/': typeof AuthenticatedIndexRoute
 }
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/_authenticated/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/squad': typeof AuthenticatedSquadRoute
   '/_authenticated/training-sessions': typeof AuthenticatedTrainingSessionsRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
 }
@@ -141,6 +150,7 @@ export interface FileRouteTypes {
     | '/rehabilitation-plans'
     | '/reports'
     | '/settings'
+    | '/squad'
     | '/training-sessions'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/rehabilitation-plans'
     | '/reports'
     | '/settings'
+    | '/squad'
     | '/training-sessions'
     | '/'
   id:
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/_authenticated/rehabilitation-plans'
     | '/_authenticated/reports'
     | '/_authenticated/settings'
+    | '/_authenticated/squad'
     | '/_authenticated/training-sessions'
     | '/_authenticated/'
   fileRoutesById: FileRoutesById
@@ -255,6 +267,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/squad': {
+      id: '/_authenticated/squad'
+      path: '/squad'
+      fullPath: '/squad'
+      preLoaderRoute: typeof AuthenticatedSquadRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/training-sessions': {
       id: '/_authenticated/training-sessions'
       path: '/training-sessions'
@@ -274,6 +293,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedRehabilitationPlansRoute: typeof AuthenticatedRehabilitationPlansRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedSquadRoute: typeof AuthenticatedSquadRoute
   AuthenticatedTrainingSessionsRoute: typeof AuthenticatedTrainingSessionsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
@@ -287,6 +307,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedRehabilitationPlansRoute: AuthenticatedRehabilitationPlansRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedSquadRoute: AuthenticatedSquadRoute,
   AuthenticatedTrainingSessionsRoute: AuthenticatedTrainingSessionsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
