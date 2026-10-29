@@ -1,0 +1,77 @@
+import { queryOptions } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
+
+export type Athlete = Tables<"athletes">;
+export type Injury = Tables<"injuries">;
+export type RehabPlan = Tables<"rehab_plans">;
+export type Session = Tables<"sessions">;
+export type Review = Tables<"reviews">;
+
+export const SESSION_TYPES = {
+  physiotherapy: "Physiotherapy",
+  rehab_training: "Rehabilitation training",
+  strength_conditioning: "Strength & conditioning",
+  hydrotherapy: "Hydrotherapy",
+  pilates: "Pilates",
+  recovery: "Recovery",
+} as const;
+export type SessionType = keyof typeof SESSION_TYPES;
+
+export const SESSION_STATUS = {
+  scheduled: "Scheduled",
+  in_progress: "In progress",
+  completed: "Completed",
+  missed: "Missed",
+  cancelled: "Cancelled",
+} as const;
+
+export const PHASES = {
+  early: "Early rehabilitation",
+  intermediate: "Intermediate rehabilitation",
+  advanced: "Advanced / return to play",
+} as const;
+
+export const PLAN_STATUS = {
+  on_track: "On track",
+  progressing: "Progressing",
+  monitoring: "Monitoring",
+  completed: "Completed",
+} as const;
+
+export const INJURY_CATEGORIES = ["Hamstring", "Knee", "Ankle", "Groin", "Calf", "Other"] as const;
+
+async function all<T>(p: PromiseLike<{ data: T[] | null; error: { message: string } | null }>) {
+  const { data, error } = await p;
+  if (error) throw new Error(error.message);
+  return data ?? [];
+}
+
+export const athletesQuery = queryOptions({
+  queryKey: ["athletes"],
+  queryFn: () => all<Athlete>(supabase.from("athletes").select("*").eq("archived", false).order("jersey_number", { nullsFirst: false })),
+});
+export const injuriesQuery = queryOptions({
+  queryKey: ["injuries"],
+  queryFn: () => all<Injury>(supabase.from("injuries").select("*").order("registered_on", { ascending: false })),
+});
+export const plansQuery = queryOptions({
+  queryKey: ["rehab_plans"],
+  queryFn: () => all<RehabPlan>(supabase.from("rehab_plans").select("*")),
+});
+export const sessionsQuery = queryOptions({
+  queryKey: ["sessions"],
+  queryFn: () => all<Session>(supabase.from("sessions").select("*").order("starts_at")),
+});
+export const reviewsQuery = queryOptions({
+  queryKey: ["reviews"],
+  queryFn: () => all<Review>(supabase.from("reviews").select("*").order("scheduled_for")),
+});
+
+export function isSameDay(a: Date, b: Date) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+export function fmtDate(d: string | Date) {
+  return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
