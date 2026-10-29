@@ -16,7 +16,7 @@ export function TrendChart({ data, series, xKey = "day", yDomain, yLabel, height
           <CartesianGrid stroke="var(--border)" vertical={false} />
           <XAxis dataKey={xKey} tickFormatter={(v: string) => fmtDay(v)} tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} minTickGap={24} />
           <YAxis domain={yDomain ?? ["auto", "auto"]} allowDecimals={false} tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
-            label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", offset: 20, fontSize: 11, fill: "var(--muted-foreground)" } : undefined} />
+            {...(yLabel ? { label: { value: yLabel, angle: -90, position: "insideLeft", offset: 20, fontSize: 11, fill: "var(--muted-foreground)" } } : {})} />
           <Tooltip contentStyle={tooltipStyle} labelFormatter={(v: string) => fmtDay(v)} />
           {series.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}
           {series.map((s, i) => (
@@ -38,7 +38,7 @@ export function CountBars({ data, dataKey, label, xKey = "day", yLabel, height =
           <CartesianGrid stroke="var(--border)" vertical={false} />
           <XAxis dataKey={xKey} tickFormatter={(v: string) => fmtDay(v)} tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} minTickGap={24} />
           <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
-            label={yLabel ? { value: yLabel, angle: -90, position: "insideLeft", offset: 20, fontSize: 11, fill: "var(--muted-foreground)" } : undefined} />
+            {...(yLabel ? { label: { value: yLabel, angle: -90, position: "insideLeft", offset: 20, fontSize: 11, fill: "var(--muted-foreground)" } } : {})} />
           <Tooltip contentStyle={tooltipStyle} labelFormatter={(v: string) => fmtDay(v)} />
           <Bar dataKey={dataKey} name={label} fill="var(--primary)" radius={[6, 6, 0, 0]} />
         </BarChart>

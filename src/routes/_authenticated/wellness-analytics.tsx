@@ -16,7 +16,7 @@ import { PageHead, WEmpty, WPanel, fmt } from "@/components/wellness/parts";
 import { TrendChart, CountBars } from "@/components/wellness/charts";
 
 type Range = "7" | "28" | "90" | "custom";
-type Search = { range: Range; from?: string; to?: string; athlete?: string; group?: string; phase?: string };
+type Search = { range: Range; from?: string | undefined; to?: string | undefined; athlete?: string | undefined; group?: string | undefined; phase?: string | undefined };
 
 export const Route = createFileRoute("/_authenticated/wellness-analytics")({
   validateSearch: (s: Record<string, unknown>): Search => {

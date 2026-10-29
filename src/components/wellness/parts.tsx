@@ -20,7 +20,7 @@ export function WEmpty({ children }: { children: ReactNode }) {
   return <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">{children}</p>;
 }
 
-export function WStat({ label, value, hint }: { label: string; value: string; hint?: string }) {
+export function WStat({ label, value, hint }: { label: string; value: string; hint?: string | undefined }) {
   return (
     <div className="min-w-0 rounded-2xl border border-border bg-card p-4">
       <p className="text-xs font-medium text-muted-foreground">{label}</p>

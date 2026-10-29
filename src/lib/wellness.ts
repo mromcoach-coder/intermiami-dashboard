@@ -89,7 +89,7 @@ export const flagSettingsQuery = queryOptions({
   },
 });
 
-export type Answers = Partial<Record<MeasureKey, number>> & { pain?: boolean; pain_area?: string; pain_comment?: string };
+export type Answers = Partial<Record<MeasureKey, number>> & { pain?: boolean; pain_area?: string | undefined; pain_comment?: string | undefined };
 
 export type WellnessRecord = {
   surveyId: string;
