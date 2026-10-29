@@ -165,10 +165,10 @@ function ComparisonTable({ rows, firstLabel }: { rows: Record<string, number | s
         </tr></thead>
         <tbody className="divide-y divide-border">
           {rows.map((r) => (
-            <tr key={String(r.group)}>
-              <td className="py-2 pr-2 font-medium">{String(r.group)}</td>
-              <td className="py-2 pr-2">{String(r.n)}</td>
-              {r.enough === false
+            <tr key={String(r['group'])}>
+              <td className="py-2 pr-2 font-medium">{String(r['group'])}</td>
+              <td className="py-2 pr-2">{String(r['n'])}</td>
+              {r['enough'] === false
                 ? <td colSpan={MEASURES.length} className="py-2 text-xs text-muted-foreground">Not enough data (needs {MIN_GROUP_SAMPLE})</td>
                 : MEASURES.map((m) => <td key={m} className="py-2 pr-2">{fmt(r[m] as number | null, 2)}</td>)}
             </tr>
@@ -211,7 +211,7 @@ function SquadSection({ records, prev, from, to, prevFrom, prevTo, surveys }: {
           </div>
           <div>
             <p className="mb-2 text-sm font-semibold text-foreground">Weekly averages (weeks start Monday)</p>
-            <ComparisonTable rows={weekly.map((w) => ({ ...w, group: `Week of ${fmtDay(String(w.week))}` }))} firstLabel="Week" />
+            <ComparisonTable rows={weekly.map((w) => ({ ...w, group: `Week of ${fmtDay(String(w['week']))}` }))} firstLabel="Week" />
           </div>
           <div>
             <p className="mb-2 text-sm font-semibold text-foreground">This period vs previous period ({fmtDate(prevFrom)} – {fmtDate(prevTo)})</p>
@@ -274,8 +274,8 @@ function FlagsSection({ surveys }: { surveys: Parameters<typeof repeatedlyMissed
                 </div>
               </div>
               <p className="mt-2 text-xs text-muted-foreground">
-                {"baseline" in d && `Score ${String(d.value)} vs own average ${String(d.baseline)} over last ${String(d.baseline_surveys)} surveys (flag at +${String(d.threshold)}). `}
-                {"values" in d && `Last ${String(d.surveys)} scores, oldest first: ${(d.values as number[]).join(" → ")}. `}
+                {"baseline" in d && `Score ${String(d['value'])} vs own average ${String(d['baseline'])} over last ${String(d['baseline_surveys'])} surveys (flag at +${String(d['threshold'])}). `}
+                {"values" in d && `Last ${String(d['surveys'])} scores, oldest first: ${(d['values'] as number[]).join(" → ")}. `}
               </p>
               <p className="mt-1 text-xs text-foreground">
                 Answers: {ans.filter((r) => r.question !== "pain_comment").map((r) => `${r.question.replace("_", " ")} ${r.value_numeric ?? r.value_text}`).join(" · ")}
@@ -298,7 +298,7 @@ function FlagsSection({ surveys }: { surveys: Parameters<typeof repeatedlyMissed
               <Avatar name={a?.full_name ?? "Athlete"} photoUrl={a?.photo_url} className="h-10 w-10 text-xs" />
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-foreground">{a?.full_name}</p>
-                <p className="text-xs text-primary-strong">{FLAG_LABEL.missed_surveys}</p>
+                <p className="text-xs text-primary-strong">{FLAG_LABEL['missed_surveys']}</p>
                 <p className="text-xs text-muted-foreground">Overdue: {m.dates.map((d) => fmtDate(d)).join(", ")}</p>
               </div>
             </div>

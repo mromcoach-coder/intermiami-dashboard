@@ -7,7 +7,7 @@ const tooltipStyle = { borderRadius: 12, border: "1px solid var(--border)", back
 export type Series = { key: string; label: string };
 
 export function TrendChart({ data, series, xKey = "day", yDomain, yLabel, height = 220 }: {
-  data: Record<string, unknown>[]; series: Series[]; xKey?: string; yDomain?: [number, number]; yLabel?: string; height?: number;
+  data: Record<string, unknown>[]; series: Series[]; xKey?: string; yDomain?: [number, number] | undefined; yLabel?: string | undefined; height?: number;
 }) {
   return (
     <div style={{ height }} className="w-full">
@@ -29,7 +29,7 @@ export function TrendChart({ data, series, xKey = "day", yDomain, yLabel, height
 }
 
 export function CountBars({ data, dataKey, label, xKey = "day", yLabel, height = 200 }: {
-  data: Record<string, unknown>[]; dataKey: string; label: string; xKey?: string; yLabel?: string; height?: number;
+  data: Record<string, unknown>[]; dataKey: string; label: string; xKey?: string; yLabel?: string | undefined; height?: number;
 }) {
   return (
     <div style={{ height }} className="w-full">
