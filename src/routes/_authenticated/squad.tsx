@@ -49,7 +49,7 @@ function SquadPage() {
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {list.map((a) => (
             <li key={a.id} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
-              <Avatar name={a.full_name} className="h-11 w-11 text-sm" />
+              <Avatar name={a.full_name} photoUrl={a.photo_url} className="h-11 w-11 text-sm sm:h-12 sm:w-12" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold text-foreground">{a.full_name}</p>
                 <p className="text-xs text-muted-foreground">{a.position ?? "Position not listed"}</p>
