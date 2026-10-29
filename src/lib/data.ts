@@ -9,6 +9,7 @@ export type Session = Tables<"sessions">;
 export type Review = Tables<"reviews">;
 
 export const SESSION_TYPES = {
+  team_training: "Team training",
   physiotherapy: "Physiotherapy",
   rehab_training: "Rehabilitation training",
   strength_conditioning: "Strength & conditioning",
