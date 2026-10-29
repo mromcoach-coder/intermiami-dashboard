@@ -5,7 +5,7 @@ import { Avatar } from "@/components/AppShell";
 import { athletesQuery } from "@/lib/data";
 
 export const Route = createFileRoute("/_authenticated/squad")({
-  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s.q === "string" ? s.q : "" }),
+  validateSearch: (s: Record<string, unknown>) => ({ q: typeof s["q"] === "string" ? s["q"] : "" }),
   head: () => ({
     meta: [
       { title: "First-Team Squad | Football Rehab & Performance" },

@@ -157,7 +157,10 @@ export function Dashboard() {
 
   async function cancel(s: Session) {
     const { error } = await supabase.from("sessions").update({ status: "cancelled" }).eq("id", s.id);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success("Session cancelled");
     qc.invalidateQueries({ queryKey: ["sessions"] });
   }
@@ -295,7 +298,7 @@ export function Dashboard() {
                         <td className={td}>{SESSION_TYPES[s.session_type as SessionType]}</td>
                         <td className={td}>{s.location || "—"}</td>
                         <td className={td}>{s.staff_name || "—"}</td>
-                        <td className={td}><Pill tone={STATUS_TONE[s.status]}>{SESSION_STATUS[s.status as keyof typeof SESSION_STATUS]}</Pill></td>
+                        <td className={td}><Pill tone={STATUS_TONE[s.status] ?? "muted"}>{SESSION_STATUS[s.status as keyof typeof SESSION_STATUS]}</Pill></td>
                         {isStaff && (
                           <td className={td}>
                             <div className="flex gap-1">
@@ -314,7 +317,7 @@ export function Dashboard() {
                   <li key={s.id} className="rounded-xl border border-border p-3">
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-semibold text-foreground">{new Date(s.starts_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · {name(s.athlete_id)}</span>
-                      <Pill tone={STATUS_TONE[s.status]}>{SESSION_STATUS[s.status as keyof typeof SESSION_STATUS]}</Pill>
+                      <Pill tone={STATUS_TONE[s.status] ?? "muted"}>{SESSION_STATUS[s.status as keyof typeof SESSION_STATUS]}</Pill>
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{SESSION_TYPES[s.session_type as SessionType]} · {s.location || "No location"} · {s.staff_name || "No staff"}</p>
                     {isStaff && (
