@@ -8,6 +8,13 @@
       "when": 1793306792398,
       "tag": "0000_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793307081353,
+      "tag": "0001_lock_definer_functions",
+      "breakpoints": true
     }
   ]
 }
