@@ -11,7 +11,7 @@ function initials(name: string) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
 }
 
-export function Avatar({ name, photoUrl, className = "h-9 w-9 text-xs" }: { name: string; photoUrl?: string | null; className?: string }) {
+export function Avatar({ name, photoUrl, className = "h-9 w-9 text-xs" }: { name: string; photoUrl?: string | null | undefined; className?: string }) {
   const [failed, setFailed] = useState(false);
   if (photoUrl && !failed) {
     return (
