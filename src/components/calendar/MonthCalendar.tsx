@@ -40,12 +40,10 @@ function buildMonthGrid(year: number, month: number): Cell[] {
   for (let d = 1; d <= daysInMonth; d++) {
     cells.push({ date: new Date(year, month, d), inMonth: true });
   }
+  let extra = 1;
   while (cells.length % 7 !== 0) {
-    const last = cells[cells.length - 1].date;
-    cells.push({
-      date: new Date(last.getFullYear(), last.getMonth(), last.getDate() + 1),
-      inMonth: false,
-    });
+    cells.push({ date: new Date(year, month, daysInMonth + extra), inMonth: false });
+    extra++;
   }
   return cells;
 }
