@@ -9,109 +9,113 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AthletesRouteImport } from './routes/athletes'
-import { Route as CalendarRouteImport } from './routes/calendar'
-import { Route as HydrotherapyRouteImport } from './routes/hydrotherapy'
-import { Route as InjuryRegisterRouteImport } from './routes/injury-register'
-import { Route as PilatesRecoveryRouteImport } from './routes/pilates-recovery'
-import { Route as RehabilitationPlansRouteImport } from './routes/rehabilitation-plans'
-import { Route as ReportsRouteImport } from './routes/reports'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as TrainingSessionsRouteImport } from './routes/training-sessions'
+import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedAthletesRouteImport } from './routes/_authenticated/athletes'
+import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
+import { Route as AuthenticatedHydrotherapyRouteImport } from './routes/_authenticated/hydrotherapy'
+import { Route as AuthenticatedInjuryRegisterRouteImport } from './routes/_authenticated/injury-register'
+import { Route as AuthenticatedPilatesRecoveryRouteImport } from './routes/_authenticated/pilates-recovery'
+import { Route as AuthenticatedRehabilitationPlansRouteImport } from './routes/_authenticated/rehabilitation-plans'
+import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedTrainingSessionsRouteImport } from './routes/_authenticated/training-sessions'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
+const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
+  id: '/_authenticated/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AthletesRoute = AthletesRouteImport.update({
-  id: '/athletes',
+const AuthenticatedAthletesRoute = AuthenticatedAthletesRouteImport.update({
+  id: '/_authenticated/athletes',
   path: '/athletes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CalendarRoute = CalendarRouteImport.update({
-  id: '/calendar',
+const AuthenticatedCalendarRoute = AuthenticatedCalendarRouteImport.update({
+  id: '/_authenticated/calendar',
   path: '/calendar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HydrotherapyRoute = HydrotherapyRouteImport.update({
-  id: '/hydrotherapy',
-  path: '/hydrotherapy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InjuryRegisterRoute = InjuryRegisterRouteImport.update({
-  id: '/injury-register',
-  path: '/injury-register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PilatesRecoveryRoute = PilatesRecoveryRouteImport.update({
-  id: '/pilates-recovery',
-  path: '/pilates-recovery',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RehabilitationPlansRoute = RehabilitationPlansRouteImport.update({
-  id: '/rehabilitation-plans',
-  path: '/rehabilitation-plans',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReportsRoute = ReportsRouteImport.update({
-  id: '/reports',
+const AuthenticatedHydrotherapyRoute =
+  AuthenticatedHydrotherapyRouteImport.update({
+    id: '/_authenticated/hydrotherapy',
+    path: '/hydrotherapy',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedInjuryRegisterRoute =
+  AuthenticatedInjuryRegisterRouteImport.update({
+    id: '/_authenticated/injury-register',
+    path: '/injury-register',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedPilatesRecoveryRoute =
+  AuthenticatedPilatesRecoveryRouteImport.update({
+    id: '/_authenticated/pilates-recovery',
+    path: '/pilates-recovery',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedRehabilitationPlansRoute =
+  AuthenticatedRehabilitationPlansRouteImport.update({
+    id: '/_authenticated/rehabilitation-plans',
+    path: '/rehabilitation-plans',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
+  id: '/_authenticated/reports',
   path: '/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/_authenticated/settings',
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TrainingSessionsRoute = TrainingSessionsRouteImport.update({
-  id: '/training-sessions',
-  path: '/training-sessions',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const AuthenticatedTrainingSessionsRoute =
+  AuthenticatedTrainingSessionsRouteImport.update({
+    id: '/_authenticated/training-sessions',
+    path: '/training-sessions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/athletes': typeof AthletesRoute
-  '/calendar': typeof CalendarRoute
-  '/hydrotherapy': typeof HydrotherapyRoute
-  '/injury-register': typeof InjuryRegisterRoute
-  '/pilates-recovery': typeof PilatesRecoveryRoute
-  '/rehabilitation-plans': typeof RehabilitationPlansRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/training-sessions': typeof TrainingSessionsRoute
+  '/athletes': typeof AuthenticatedAthletesRoute
+  '/calendar': typeof AuthenticatedCalendarRoute
+  '/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
+  '/injury-register': typeof AuthenticatedInjuryRegisterRoute
+  '/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
+  '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
+  '/reports': typeof AuthenticatedReportsRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/training-sessions': typeof AuthenticatedTrainingSessionsRoute
+  '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/athletes': typeof AthletesRoute
-  '/calendar': typeof CalendarRoute
-  '/hydrotherapy': typeof HydrotherapyRoute
-  '/injury-register': typeof InjuryRegisterRoute
-  '/pilates-recovery': typeof PilatesRecoveryRoute
-  '/rehabilitation-plans': typeof RehabilitationPlansRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/training-sessions': typeof TrainingSessionsRoute
+  '/athletes': typeof AuthenticatedAthletesRoute
+  '/calendar': typeof AuthenticatedCalendarRoute
+  '/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
+  '/injury-register': typeof AuthenticatedInjuryRegisterRoute
+  '/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
+  '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
+  '/reports': typeof AuthenticatedReportsRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/training-sessions': typeof AuthenticatedTrainingSessionsRoute
+  '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/athletes': typeof AthletesRoute
-  '/calendar': typeof CalendarRoute
-  '/hydrotherapy': typeof HydrotherapyRoute
-  '/injury-register': typeof InjuryRegisterRoute
-  '/pilates-recovery': typeof PilatesRecoveryRoute
-  '/rehabilitation-plans': typeof RehabilitationPlansRoute
-  '/reports': typeof ReportsRoute
-  '/settings': typeof SettingsRoute
-  '/training-sessions': typeof TrainingSessionsRoute
+  '/_authenticated/athletes': typeof AuthenticatedAthletesRoute
+  '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
+  '/_authenticated/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
+  '/_authenticated/injury-register': typeof AuthenticatedInjuryRegisterRoute
+  '/_authenticated/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
+  '/_authenticated/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
+  '/_authenticated/reports': typeof AuthenticatedReportsRoute
+  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/training-sessions': typeof AuthenticatedTrainingSessionsRoute
+  '/_authenticated/': typeof AuthenticatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/athletes'
     | '/calendar'
     | '/hydrotherapy'
@@ -121,9 +125,9 @@ export interface FileRouteTypes {
     | '/reports'
     | '/settings'
     | '/training-sessions'
+    | '/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/athletes'
     | '/calendar'
     | '/hydrotherapy'
@@ -133,119 +137,120 @@ export interface FileRouteTypes {
     | '/reports'
     | '/settings'
     | '/training-sessions'
+    | '/'
   id:
     | '__root__'
-    | '/'
-    | '/athletes'
-    | '/calendar'
-    | '/hydrotherapy'
-    | '/injury-register'
-    | '/pilates-recovery'
-    | '/rehabilitation-plans'
-    | '/reports'
-    | '/settings'
-    | '/training-sessions'
+    | '/_authenticated/athletes'
+    | '/_authenticated/calendar'
+    | '/_authenticated/hydrotherapy'
+    | '/_authenticated/injury-register'
+    | '/_authenticated/pilates-recovery'
+    | '/_authenticated/rehabilitation-plans'
+    | '/_authenticated/reports'
+    | '/_authenticated/settings'
+    | '/_authenticated/training-sessions'
+    | '/_authenticated/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AthletesRoute: typeof AthletesRoute
-  CalendarRoute: typeof CalendarRoute
-  HydrotherapyRoute: typeof HydrotherapyRoute
-  InjuryRegisterRoute: typeof InjuryRegisterRoute
-  PilatesRecoveryRoute: typeof PilatesRecoveryRoute
-  RehabilitationPlansRoute: typeof RehabilitationPlansRoute
-  ReportsRoute: typeof ReportsRoute
-  SettingsRoute: typeof SettingsRoute
-  TrainingSessionsRoute: typeof TrainingSessionsRoute
+  AuthenticatedAthletesRoute: typeof AuthenticatedAthletesRoute
+  AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
+  AuthenticatedHydrotherapyRoute: typeof AuthenticatedHydrotherapyRoute
+  AuthenticatedInjuryRegisterRoute: typeof AuthenticatedInjuryRegisterRoute
+  AuthenticatedPilatesRecoveryRoute: typeof AuthenticatedPilatesRecoveryRoute
+  AuthenticatedRehabilitationPlansRoute: typeof AuthenticatedRehabilitationPlansRoute
+  AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
+  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedTrainingSessionsRoute: typeof AuthenticatedTrainingSessionsRoute
+  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_authenticated/': {
+      id: '/_authenticated/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/athletes': {
-      id: '/athletes'
+    '/_authenticated/athletes': {
+      id: '/_authenticated/athletes'
       path: '/athletes'
       fullPath: '/athletes'
-      preLoaderRoute: typeof AthletesRouteImport
+      preLoaderRoute: typeof AuthenticatedAthletesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/calendar': {
-      id: '/calendar'
+    '/_authenticated/calendar': {
+      id: '/_authenticated/calendar'
       path: '/calendar'
       fullPath: '/calendar'
-      preLoaderRoute: typeof CalendarRouteImport
+      preLoaderRoute: typeof AuthenticatedCalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hydrotherapy': {
-      id: '/hydrotherapy'
+    '/_authenticated/hydrotherapy': {
+      id: '/_authenticated/hydrotherapy'
       path: '/hydrotherapy'
       fullPath: '/hydrotherapy'
-      preLoaderRoute: typeof HydrotherapyRouteImport
+      preLoaderRoute: typeof AuthenticatedHydrotherapyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/injury-register': {
-      id: '/injury-register'
+    '/_authenticated/injury-register': {
+      id: '/_authenticated/injury-register'
       path: '/injury-register'
       fullPath: '/injury-register'
-      preLoaderRoute: typeof InjuryRegisterRouteImport
+      preLoaderRoute: typeof AuthenticatedInjuryRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pilates-recovery': {
-      id: '/pilates-recovery'
+    '/_authenticated/pilates-recovery': {
+      id: '/_authenticated/pilates-recovery'
       path: '/pilates-recovery'
       fullPath: '/pilates-recovery'
-      preLoaderRoute: typeof PilatesRecoveryRouteImport
+      preLoaderRoute: typeof AuthenticatedPilatesRecoveryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/rehabilitation-plans': {
-      id: '/rehabilitation-plans'
+    '/_authenticated/rehabilitation-plans': {
+      id: '/_authenticated/rehabilitation-plans'
       path: '/rehabilitation-plans'
       fullPath: '/rehabilitation-plans'
-      preLoaderRoute: typeof RehabilitationPlansRouteImport
+      preLoaderRoute: typeof AuthenticatedRehabilitationPlansRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reports': {
-      id: '/reports'
+    '/_authenticated/reports': {
+      id: '/_authenticated/reports'
       path: '/reports'
       fullPath: '/reports'
-      preLoaderRoute: typeof ReportsRouteImport
+      preLoaderRoute: typeof AuthenticatedReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/settings': {
-      id: '/settings'
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
       path: '/settings'
       fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/training-sessions': {
-      id: '/training-sessions'
+    '/_authenticated/training-sessions': {
+      id: '/_authenticated/training-sessions'
       path: '/training-sessions'
       fullPath: '/training-sessions'
-      preLoaderRoute: typeof TrainingSessionsRouteImport
+      preLoaderRoute: typeof AuthenticatedTrainingSessionsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AthletesRoute: AthletesRoute,
-  CalendarRoute: CalendarRoute,
-  HydrotherapyRoute: HydrotherapyRoute,
-  InjuryRegisterRoute: InjuryRegisterRoute,
-  PilatesRecoveryRoute: PilatesRecoveryRoute,
-  RehabilitationPlansRoute: RehabilitationPlansRoute,
-  ReportsRoute: ReportsRoute,
-  SettingsRoute: SettingsRoute,
-  TrainingSessionsRoute: TrainingSessionsRoute,
+  AuthenticatedAthletesRoute: AuthenticatedAthletesRoute,
+  AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
+  AuthenticatedHydrotherapyRoute: AuthenticatedHydrotherapyRoute,
+  AuthenticatedInjuryRegisterRoute: AuthenticatedInjuryRegisterRoute,
+  AuthenticatedPilatesRecoveryRoute: AuthenticatedPilatesRecoveryRoute,
+  AuthenticatedRehabilitationPlansRoute: AuthenticatedRehabilitationPlansRoute,
+  AuthenticatedReportsRoute: AuthenticatedReportsRoute,
+  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedTrainingSessionsRoute: AuthenticatedTrainingSessionsRoute,
+  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,5 +1,6 @@
 import {
   LayoutDashboard,
+  Shirt,
   Users,
   ClipboardPlus,
   HeartPulse,
@@ -16,6 +17,7 @@ export type NavItem = {
   title: string;
   to:
     | "/"
+    | "/squad"
     | "/athletes"
     | "/injury-register"
     | "/rehabilitation-plans"
@@ -31,7 +33,8 @@ export type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   { title: "Dashboard", to: "/", icon: LayoutDashboard, description: "Squad overview at a glance." },
-  { title: "Athletes", to: "/athletes", icon: Users, description: "Football players and athletics squad." },
+  { title: "First-Team Squad", to: "/squad", icon: Shirt, description: "Verified first-team roster." },
+  { title: "Athlete Profiles", to: "/athletes", icon: Users, description: "Individual athlete profiles." },
   { title: "Injury Register", to: "/injury-register", icon: ClipboardPlus, description: "Record and track injuries." },
   { title: "Rehabilitation Plans", to: "/rehabilitation-plans", icon: HeartPulse, description: "Return-to-play programmes." },
   { title: "Training Sessions", to: "/training-sessions", icon: Dumbbell, description: "Strength and conditioning sessions." },
