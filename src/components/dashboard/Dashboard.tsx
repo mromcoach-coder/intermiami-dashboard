@@ -103,6 +103,7 @@ export function Dashboard() {
   const now = new Date();
   const byId = useMemo(() => new Map(athletes.map((a) => [a.id, a])), [athletes]);
   const name = (id: string) => byId.get(id)?.full_name ?? "Unknown athlete";
+  const photo = (id: string) => byId.get(id)?.photo_url ?? null;
 
   const activeInjuries = injuries.filter((i) => i.status === "active");
   const injuredAthletes = new Set(activeInjuries.map((i) => i.athlete_id));
@@ -294,7 +295,7 @@ export function Dashboard() {
                     {today.map((s) => (
                       <tr key={s.id}>
                         <td className={`${td} font-semibold`}>{new Date(s.starts_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</td>
-                        <td className={td}><span className="flex items-center gap-2"><Avatar name={name(s.athlete_id)} className="h-7 w-7 text-[10px]" />{name(s.athlete_id)}</span></td>
+                        <td className={td}><span className="flex items-center gap-2"><Avatar name={name(s.athlete_id)} photoUrl={photo(s.athlete_id)} className="h-10 w-10 text-xs" />{name(s.athlete_id)}</span></td>
                         <td className={td}>{SESSION_TYPES[s.session_type as SessionType]}</td>
                         <td className={td}>{s.location || "—"}</td>
                         <td className={td}>{s.staff_name || "—"}</td>
@@ -316,7 +317,7 @@ export function Dashboard() {
                 {today.map((s) => (
                   <li key={s.id} className="rounded-xl border border-border p-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-semibold text-foreground">{new Date(s.starts_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · {name(s.athlete_id)}</span>
+                      <span className="flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground"><Avatar name={name(s.athlete_id)} photoUrl={photo(s.athlete_id)} className="h-9 w-9 text-xs" /><span className="truncate">{new Date(s.starts_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · {name(s.athlete_id)}</span></span>
                       <Pill tone={STATUS_TONE[s.status] ?? "muted"}>{SESSION_STATUS[s.status as keyof typeof SESSION_STATUS]}</Pill>
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{SESSION_TYPES[s.session_type as SessionType]} · {s.location || "No location"} · {s.staff_name || "No staff"}</p>
@@ -346,7 +347,7 @@ export function Dashboard() {
                       const Icon = PHASE_ICON[plan.phase as keyof typeof PHASES];
                       return (
                         <tr key={plan.id}>
-                          <td className={td}><span className="flex items-center gap-2"><Avatar name={athlete?.full_name ?? "?"} className="h-7 w-7 text-[10px]" />{athlete?.full_name}</span></td>
+                          <td className={td}><span className="flex items-center gap-2"><Avatar name={athlete?.full_name ?? "?"} photoUrl={athlete?.photo_url} className="h-10 w-10 text-xs" />{athlete?.full_name}</span></td>
                           <td className={td}>{athlete?.jersey_number ?? "—"}</td>
                           <td className={td}>{injury?.category ?? "—"}</td>
                           <td className={td}><Pill tone={plan.phase === "advanced" ? "dark" : "pink"}><Icon className="h-3 w-3" />{PHASES[plan.phase as keyof typeof PHASES]}</Pill></td>
@@ -360,9 +361,10 @@ export function Dashboard() {
               </div>
               <ul className="space-y-2 md:hidden">
                 {rehabRows.map(({ plan, athlete, injury }) => (
-                  <li key={plan.id} className="rounded-xl border border-border p-3 text-sm">
-                    <p className="font-semibold text-foreground">{athlete?.jersey_number ? `#${athlete.jersey_number} ` : ""}{athlete?.full_name}</p>
-                    <p className="text-xs text-muted-foreground">{injury?.category ?? "—"} · {PHASES[plan.phase as keyof typeof PHASES]} · Review {plan.next_review ? fmtDate(plan.next_review) : "—"}</p>
+                  <li key={plan.id} className="flex items-center gap-3 rounded-xl border border-border p-3 text-sm">
+                    <Avatar name={athlete?.full_name ?? "?"} photoUrl={athlete?.photo_url} className="h-9 w-9 text-xs" />
+                    <div className="min-w-0"><p className="font-semibold text-foreground">{athlete?.jersey_number ? `#${athlete.jersey_number} ` : ""}{athlete?.full_name}</p>
+                    <p className="text-xs text-muted-foreground">{injury?.category ?? "—"} · {PHASES[plan.phase as keyof typeof PHASES]} · Review {plan.next_review ? fmtDate(plan.next_review) : "—"}</p></div>
                   </li>
                 ))}
               </ul>
@@ -378,7 +380,7 @@ export function Dashboard() {
             <ul className="divide-y divide-border">
               {upcomingReviews.slice(0, 6).map((r) => (
                 <li key={r.id} className="flex items-center gap-3 py-2.5 text-sm">
-                  <Avatar name={name(r.athlete_id)} className="h-8 w-8 text-[10px]" />
+                  <Avatar name={name(r.athlete_id)} photoUrl={photo(r.athlete_id)} className="h-10 w-10 text-xs" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium text-foreground">{name(r.athlete_id)}</p>
                     <p className="truncate text-xs text-muted-foreground">{r.review_type}{r.responsible_staff ? ` · ${r.responsible_staff}` : ""}</p>
@@ -394,7 +396,7 @@ export function Dashboard() {
             <ul className="divide-y divide-border">
               {missed.slice(0, 6).map((s) => (
                 <li key={s.id} className="flex items-center gap-3 py-2.5 text-sm">
-                  <Avatar name={name(s.athlete_id)} className="h-8 w-8 text-[10px]" />
+                  <Avatar name={name(s.athlete_id)} photoUrl={photo(s.athlete_id)} className="h-10 w-10 text-xs" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium text-foreground">{name(s.athlete_id)}</p>
                     <p className="truncate text-xs text-muted-foreground">{SESSION_TYPES[s.session_type as SessionType]} · {fmtDate(s.starts_at)}</p>
@@ -410,7 +412,7 @@ export function Dashboard() {
             <ul className="divide-y divide-border">
               {injuries.slice(0, 6).map((i) => (
                 <li key={i.id} className="flex items-center gap-3 py-2.5 text-sm">
-                  <Avatar name={name(i.athlete_id)} className="h-8 w-8 text-[10px]" />
+                  <Avatar name={name(i.athlete_id)} photoUrl={photo(i.athlete_id)} className="h-10 w-10 text-xs" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium text-foreground">{name(i.athlete_id)}</p>
                     <p className="truncate text-xs text-muted-foreground">{i.category}{i.responsible_staff ? ` · ${i.responsible_staff}` : ""}</p>

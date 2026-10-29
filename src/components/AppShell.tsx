@@ -11,7 +11,20 @@ function initials(name: string) {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("");
 }
 
-export function Avatar({ name, className = "h-9 w-9 text-xs" }: { name: string; className?: string }) {
+export function Avatar({ name, photoUrl, className = "h-9 w-9 text-xs" }: { name: string; photoUrl?: string | null | undefined; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (photoUrl && !failed) {
+    return (
+      <img
+        src={photoUrl}
+        alt={name}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className={`shrink-0 rounded-xl bg-muted object-cover object-top ${className}`}
+      />
+    );
+  }
   return (
     <span className={`flex shrink-0 items-center justify-center rounded-full bg-sidebar font-semibold text-primary ${className}`} aria-hidden="true">
       {initials(name)}

@@ -15,6 +15,13 @@
       "when": 1793307081353,
       "tag": "0001_lock_definer_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793307434465,
+      "tag": "0002_athlete_photo_url",
+      "breakpoints": true
     }
   ]
 }
