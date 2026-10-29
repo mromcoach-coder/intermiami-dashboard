@@ -1,4 +1,4 @@
-import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Lock } from "lucide-react";
 import type { ReactNode } from "react";
@@ -19,10 +19,15 @@ export const Route = createFileRoute("/_authenticated/athletes_/$athleteId")({
     ],
   }),
   component: AthletePage,
-  errorComponent: ({ error }: ErrorComponentProps) => (
-    <p role="alert" className="text-sm text-destructive">{error instanceof Error ? error.message : "Could not load this profile."}</p>
+  errorComponent: ({ error, reset }) => (
+    <RecoveryScreen error={error} reset={reset} title="This athlete's profile didn't load" />
   ),
-  notFoundComponent: () => <p className="text-sm text-muted-foreground">Athlete not found.</p>,
+  notFoundComponent: () => (
+    <NotFoundScreen
+      title="Athlete not found"
+      intro="No player matches this link. They may have been removed from the roster."
+    />
+  ),
 });
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
