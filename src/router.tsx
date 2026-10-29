@@ -13,7 +13,7 @@ export const getRouter = () => {
     defaultPreloadStaleTime: 0,
     // Any route without its own boundary gets the recovery / not-found screens.
     defaultErrorComponent: RecoveryScreen,
-    defaultNotFoundComponent: NotFoundScreen,
+    defaultNotFoundComponent: () => <NotFoundScreen />,
   });
 
   return router;

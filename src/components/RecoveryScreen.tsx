@@ -142,10 +142,10 @@ export function NotFoundScreen({
  * a blank page.
  */
 export function RecoveryOverlay() {
-  const [failure, setFailure] = useState<unknown>(null);
+  const [failure, setFailure] = useState<{ error: unknown } | null>(null);
 
   useEffect(() => {
-    const show = (error: unknown) => setFailure((current) => current ?? error);
+    const show = (error: unknown) => setFailure((current) => current ?? { error });
 
     // A script or stylesheet the browser could not fetch surfaces as a load
     // event on the element itself, not as a thrown error.
@@ -175,7 +175,7 @@ export function RecoveryOverlay() {
 
   return (
     <div className="fixed inset-0 z-[100] overflow-y-auto bg-background">
-      <RecoveryScreen error={failure} />
+      <RecoveryScreen error={failure.error} />
     </div>
   );
 }
