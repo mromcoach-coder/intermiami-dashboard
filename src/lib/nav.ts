@@ -10,6 +10,9 @@ import {
   CalendarDays,
   BarChart3,
   Settings,
+  SmilePlus,
+  LineChart,
+  Hourglass,
   type LucideIcon,
 } from "lucide-react";
 
@@ -26,7 +29,10 @@ export type NavItem = {
     | "/pilates-recovery"
     | "/calendar"
     | "/reports"
-    | "/settings";
+    | "/settings"
+    | "/wellness"
+    | "/wellness-analytics"
+    | "/pending-surveys";
   icon: LucideIcon;
   description: string;
 };
@@ -41,6 +47,9 @@ export const NAV_ITEMS: NavItem[] = [
   { title: "Hydrotherapy", to: "/hydrotherapy", icon: Waves, description: "Pool-based recovery sessions." },
   { title: "Pilates & Recovery", to: "/pilates-recovery", icon: StretchHorizontal, description: "Mobility, Pilates and recovery work." },
   { title: "Calendar", to: "/calendar", icon: CalendarDays, description: "Appointments and session schedule." },
+  { title: "Wellness Check", to: "/wellness", icon: SmilePlus, description: "Post-session wellness surveys." },
+  { title: "Wellness Analytics", to: "/wellness-analytics", icon: LineChart, description: "Wellness and readiness trends." },
+  { title: "Pending Surveys", to: "/pending-surveys", icon: Hourglass, description: "Survey status and completion." },
   { title: "Reports", to: "/reports", icon: BarChart3, description: "Injury and rehabilitation reports." },
   { title: "Settings", to: "/settings", icon: Settings, description: "Application preferences." },
 ];

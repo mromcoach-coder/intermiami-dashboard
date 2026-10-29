@@ -16,13 +16,17 @@ import { Route as AuthenticatedAthletesRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedHydrotherapyRouteImport } from './routes/_authenticated/hydrotherapy'
 import { Route as AuthenticatedInjuryRegisterRouteImport } from './routes/_authenticated/injury-register'
+import { Route as AuthenticatedPendingSurveysRouteImport } from './routes/_authenticated/pending-surveys'
 import { Route as AuthenticatedPilatesRecoveryRouteImport } from './routes/_authenticated/pilates-recovery'
 import { Route as AuthenticatedRehabilitationPlansRouteImport } from './routes/_authenticated/rehabilitation-plans'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedSquadRouteImport } from './routes/_authenticated/squad'
 import { Route as AuthenticatedTrainingSessionsRouteImport } from './routes/_authenticated/training-sessions'
+import { Route as AuthenticatedWellnessRouteImport } from './routes/_authenticated/wellness'
+import { Route as AuthenticatedWellnessAnalyticsRouteImport } from './routes/_authenticated/wellness-analytics'
 import { Route as AuthenticatedAthletesAthleteIdRouteImport } from './routes/_authenticated/athletes_.$athleteId'
+import { Route as AuthenticatedWellnessSurveyIdRouteImport } from './routes/_authenticated/wellness_.$surveyId'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -60,6 +64,12 @@ const AuthenticatedInjuryRegisterRoute =
     path: '/injury-register',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPendingSurveysRoute =
+  AuthenticatedPendingSurveysRouteImport.update({
+    id: '/pending-surveys',
+    path: '/pending-surveys',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPilatesRecoveryRoute =
   AuthenticatedPilatesRecoveryRouteImport.update({
     id: '/pilates-recovery',
@@ -93,10 +103,27 @@ const AuthenticatedTrainingSessionsRoute =
     path: '/training-sessions',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedWellnessRoute = AuthenticatedWellnessRouteImport.update({
+  id: '/wellness',
+  path: '/wellness',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedWellnessAnalyticsRoute =
+  AuthenticatedWellnessAnalyticsRouteImport.update({
+    id: '/wellness-analytics',
+    path: '/wellness-analytics',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAthletesAthleteIdRoute =
   AuthenticatedAthletesAthleteIdRouteImport.update({
     id: '/athletes_/$athleteId',
     path: '/athletes/$athleteId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedWellnessSurveyIdRoute =
+  AuthenticatedWellnessSurveyIdRouteImport.update({
+    id: '/wellness_/$surveyId',
+    path: '/wellness/$surveyId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
@@ -107,13 +134,17 @@ export interface FileRoutesByFullPath {
   '/calendar': typeof AuthenticatedCalendarRoute
   '/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
   '/injury-register': typeof AuthenticatedInjuryRegisterRoute
+  '/pending-surveys': typeof AuthenticatedPendingSurveysRoute
   '/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
   '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/squad': typeof AuthenticatedSquadRoute
   '/training-sessions': typeof AuthenticatedTrainingSessionsRoute
+  '/wellness': typeof AuthenticatedWellnessRoute
+  '/wellness-analytics': typeof AuthenticatedWellnessAnalyticsRoute
   '/athletes/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
+  '/wellness/$surveyId': typeof AuthenticatedWellnessSurveyIdRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
@@ -121,14 +152,18 @@ export interface FileRoutesByTo {
   '/calendar': typeof AuthenticatedCalendarRoute
   '/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
   '/injury-register': typeof AuthenticatedInjuryRegisterRoute
+  '/pending-surveys': typeof AuthenticatedPendingSurveysRoute
   '/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
   '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/squad': typeof AuthenticatedSquadRoute
   '/training-sessions': typeof AuthenticatedTrainingSessionsRoute
+  '/wellness': typeof AuthenticatedWellnessRoute
+  '/wellness-analytics': typeof AuthenticatedWellnessAnalyticsRoute
   '/': typeof AuthenticatedIndexRoute
   '/athletes/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
+  '/wellness/$surveyId': typeof AuthenticatedWellnessSurveyIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -138,14 +173,18 @@ export interface FileRoutesById {
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
   '/_authenticated/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
   '/_authenticated/injury-register': typeof AuthenticatedInjuryRegisterRoute
+  '/_authenticated/pending-surveys': typeof AuthenticatedPendingSurveysRoute
   '/_authenticated/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
   '/_authenticated/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/squad': typeof AuthenticatedSquadRoute
   '/_authenticated/training-sessions': typeof AuthenticatedTrainingSessionsRoute
+  '/_authenticated/wellness': typeof AuthenticatedWellnessRoute
+  '/_authenticated/wellness-analytics': typeof AuthenticatedWellnessAnalyticsRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/athletes_/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
+  '/_authenticated/wellness_/$surveyId': typeof AuthenticatedWellnessSurveyIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -156,13 +195,17 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/hydrotherapy'
     | '/injury-register'
+    | '/pending-surveys'
     | '/pilates-recovery'
     | '/rehabilitation-plans'
     | '/reports'
     | '/settings'
     | '/squad'
     | '/training-sessions'
+    | '/wellness'
+    | '/wellness-analytics'
     | '/athletes/$athleteId'
+    | '/wellness/$surveyId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
@@ -170,14 +213,18 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/hydrotherapy'
     | '/injury-register'
+    | '/pending-surveys'
     | '/pilates-recovery'
     | '/rehabilitation-plans'
     | '/reports'
     | '/settings'
     | '/squad'
     | '/training-sessions'
+    | '/wellness'
+    | '/wellness-analytics'
     | '/'
     | '/athletes/$athleteId'
+    | '/wellness/$surveyId'
   id:
     | '__root__'
     | '/_authenticated'
@@ -186,14 +233,18 @@ export interface FileRouteTypes {
     | '/_authenticated/calendar'
     | '/_authenticated/hydrotherapy'
     | '/_authenticated/injury-register'
+    | '/_authenticated/pending-surveys'
     | '/_authenticated/pilates-recovery'
     | '/_authenticated/rehabilitation-plans'
     | '/_authenticated/reports'
     | '/_authenticated/settings'
     | '/_authenticated/squad'
     | '/_authenticated/training-sessions'
+    | '/_authenticated/wellness'
+    | '/_authenticated/wellness-analytics'
     | '/_authenticated/'
     | '/_authenticated/athletes_/$athleteId'
+    | '/_authenticated/wellness_/$surveyId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -252,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInjuryRegisterRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/pending-surveys': {
+      id: '/_authenticated/pending-surveys'
+      path: '/pending-surveys'
+      fullPath: '/pending-surveys'
+      preLoaderRoute: typeof AuthenticatedPendingSurveysRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/pilates-recovery': {
       id: '/_authenticated/pilates-recovery'
       path: '/pilates-recovery'
@@ -294,11 +352,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTrainingSessionsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/wellness': {
+      id: '/_authenticated/wellness'
+      path: '/wellness'
+      fullPath: '/wellness'
+      preLoaderRoute: typeof AuthenticatedWellnessRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/wellness-analytics': {
+      id: '/_authenticated/wellness-analytics'
+      path: '/wellness-analytics'
+      fullPath: '/wellness-analytics'
+      preLoaderRoute: typeof AuthenticatedWellnessAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/athletes_/$athleteId': {
       id: '/_authenticated/athletes_/$athleteId'
       path: '/athletes/$athleteId'
       fullPath: '/athletes/$athleteId'
       preLoaderRoute: typeof AuthenticatedAthletesAthleteIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/wellness_/$surveyId': {
+      id: '/_authenticated/wellness_/$surveyId'
+      path: '/wellness/$surveyId'
+      fullPath: '/wellness/$surveyId'
+      preLoaderRoute: typeof AuthenticatedWellnessSurveyIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
   }
@@ -309,14 +388,18 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
   AuthenticatedHydrotherapyRoute: typeof AuthenticatedHydrotherapyRoute
   AuthenticatedInjuryRegisterRoute: typeof AuthenticatedInjuryRegisterRoute
+  AuthenticatedPendingSurveysRoute: typeof AuthenticatedPendingSurveysRoute
   AuthenticatedPilatesRecoveryRoute: typeof AuthenticatedPilatesRecoveryRoute
   AuthenticatedRehabilitationPlansRoute: typeof AuthenticatedRehabilitationPlansRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedSquadRoute: typeof AuthenticatedSquadRoute
   AuthenticatedTrainingSessionsRoute: typeof AuthenticatedTrainingSessionsRoute
+  AuthenticatedWellnessRoute: typeof AuthenticatedWellnessRoute
+  AuthenticatedWellnessAnalyticsRoute: typeof AuthenticatedWellnessAnalyticsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedAthletesAthleteIdRoute: typeof AuthenticatedAthletesAthleteIdRoute
+  AuthenticatedWellnessSurveyIdRoute: typeof AuthenticatedWellnessSurveyIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -324,14 +407,18 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
   AuthenticatedHydrotherapyRoute: AuthenticatedHydrotherapyRoute,
   AuthenticatedInjuryRegisterRoute: AuthenticatedInjuryRegisterRoute,
+  AuthenticatedPendingSurveysRoute: AuthenticatedPendingSurveysRoute,
   AuthenticatedPilatesRecoveryRoute: AuthenticatedPilatesRecoveryRoute,
   AuthenticatedRehabilitationPlansRoute: AuthenticatedRehabilitationPlansRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedSquadRoute: AuthenticatedSquadRoute,
   AuthenticatedTrainingSessionsRoute: AuthenticatedTrainingSessionsRoute,
+  AuthenticatedWellnessRoute: AuthenticatedWellnessRoute,
+  AuthenticatedWellnessAnalyticsRoute: AuthenticatedWellnessAnalyticsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedAthletesAthleteIdRoute: AuthenticatedAthletesAthleteIdRoute,
+  AuthenticatedWellnessSurveyIdRoute: AuthenticatedWellnessSurveyIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

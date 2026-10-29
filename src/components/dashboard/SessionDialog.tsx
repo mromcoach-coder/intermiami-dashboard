@@ -42,6 +42,7 @@ export function SessionDialog({
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["sessions"] });
+      qc.invalidateQueries({ queryKey: ["wellness"] });
       toast.success(session ? "Session updated" : "Session booked");
       onOpenChange(false);
     },

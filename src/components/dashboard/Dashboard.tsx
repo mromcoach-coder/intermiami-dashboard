@@ -20,6 +20,7 @@ import {
 import banner from "@/assets/stadium-banner.jpg";
 import { Avatar } from "@/components/AppShell";
 import { SessionDialog } from "./SessionDialog";
+import { WellnessSummary } from "@/components/wellness/WellnessSummary";
 import { useMe } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -164,6 +165,7 @@ export function Dashboard() {
     }
     toast.success("Session cancelled");
     qc.invalidateQueries({ queryKey: ["sessions"] });
+    qc.invalidateQueries({ queryKey: ["wellness"] });
   }
 
   const select = "h-10 rounded-lg border border-input bg-card px-2 text-xs text-foreground";
@@ -205,6 +207,8 @@ export function Dashboard() {
           </div>
         ))}
       </div>
+
+      <WellnessSummary />
 
       {/* Charts */}
       <div className="grid gap-4 lg:grid-cols-3">
