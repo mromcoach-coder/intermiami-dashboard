@@ -301,6 +301,233 @@ export type Database = {
         }
         Relationships: []
       }
+      wellness_audit_log: {
+        Row: {
+          action: string
+          actor: string | null
+          created_at: string
+          flag_id: string | null
+          id: string
+          snapshot: Json
+          survey_id: string | null
+        }
+        Insert: {
+          action: string
+          actor?: string | null
+          created_at?: string
+          flag_id?: string | null
+          id?: string
+          snapshot?: Json
+          survey_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor?: string | null
+          created_at?: string
+          flag_id?: string | null
+          id?: string
+          snapshot?: Json
+          survey_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wellness_audit_log_flag_id_fkey"
+            columns: ["flag_id"]
+            isOneToOne: false
+            referencedRelation: "wellness_review_flags"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wellness_audit_log_survey_id_fkey"
+            columns: ["survey_id"]
+            isOneToOne: false
+            referencedRelation: "wellness_surveys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wellness_flag_settings: {
+        Row: {
+          baseline_surveys: number
+          decline_surveys: number
+          fatigue_rise: number
+          id: boolean
+          missed_surveys: number
+          overdue_hours: number
+          soreness_rise: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          baseline_surveys?: number
+          decline_surveys?: number
+          fatigue_rise?: number
+          id?: boolean
+          missed_surveys?: number
+          overdue_hours?: number
+          soreness_rise?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          baseline_surveys?: number
+          decline_surveys?: number
+          fatigue_rise?: number
+          id?: boolean
+          missed_surveys?: number
+          overdue_hours?: number
+          soreness_rise?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      wellness_responses: {
+        Row: {
+          created_at: string
+          id: string
+          question: string
+          survey_id: string
+          value_numeric: number | null
+          value_text: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          question: string
+          survey_id: string
+          value_numeric?: number | null
+          value_text?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          question?: string
+          survey_id?: string
+          value_numeric?: number | null
+          value_text?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wellness_responses_survey_id_fkey"
+            columns: ["survey_id"]
+            isOneToOne: false
+            referencedRelation: "wellness_surveys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wellness_review_flags: {
+        Row: {
+          assigned_reviewer: string | null
+          athlete_id: string
+          created_at: string
+          details: Json
+          flag_type: string
+          id: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          survey_id: string | null
+        }
+        Insert: {
+          assigned_reviewer?: string | null
+          athlete_id: string
+          created_at?: string
+          details?: Json
+          flag_type: string
+          id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          survey_id?: string | null
+        }
+        Update: {
+          assigned_reviewer?: string | null
+          athlete_id?: string
+          created_at?: string
+          details?: Json
+          flag_type?: string
+          id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          survey_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wellness_review_flags_athlete_id_fkey"
+            columns: ["athlete_id"]
+            isOneToOne: false
+            referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wellness_review_flags_survey_id_fkey"
+            columns: ["survey_id"]
+            isOneToOne: false
+            referencedRelation: "wellness_surveys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      wellness_surveys: {
+        Row: {
+          athlete_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          recorded_by_staff: boolean
+          session_id: string
+          status: string
+          submitted_at: string | null
+          submitted_by: string | null
+          updated_at: string
+        }
+        Insert: {
+          athlete_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          recorded_by_staff?: boolean
+          session_id: string
+          status?: string
+          submitted_at?: string | null
+          submitted_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          athlete_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          recorded_by_staff?: boolean
+          session_id?: string
+          status?: string
+          submitted_at?: string | null
+          submitted_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wellness_surveys_athlete_id_fkey"
+            columns: ["athlete_id"]
+            isOneToOne: false
+            referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "wellness_surveys_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -314,7 +541,17 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      is_wellness_staff: { Args: { _user_id: string }; Returns: boolean }
       my_athlete_id: { Args: { _user_id: string }; Returns: string }
+      save_wellness_survey: {
+        Args: {
+          _answers: Json
+          _athlete_confirmed?: boolean
+          _submit: boolean
+          _survey_id: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "coach" | "sc_coach" | "physio" | "athlete"

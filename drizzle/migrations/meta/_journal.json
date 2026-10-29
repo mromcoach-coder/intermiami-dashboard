@@ -22,6 +22,13 @@
       "when": 1793307434465,
       "tag": "0002_athlete_photo_url",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793308404846,
+      "tag": "0003_wellness_surveys",
+      "breakpoints": true
     }
   ]
 }
