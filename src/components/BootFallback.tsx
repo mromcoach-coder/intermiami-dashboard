@@ -55,6 +55,12 @@ const WATCH_SCRIPT = `
 })();
 `;
 
+/** Called by the React shell once it has mounted, in case the panel appeared early. */
+export function dismissBootFallback() {
+  const panel = document.getElementById(BOOT_FALLBACK_ID);
+  if (panel) panel.style.display = "none";
+}
+
 export function BootFallback() {
   return (
     <>
@@ -63,3 +69,4 @@ export function BootFallback() {
     </>
   );
 }
+
