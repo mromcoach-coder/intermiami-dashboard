@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PlaceholderPage } from "@/components/AppShell";
 
-export const Route = createFileRoute("/athletes")({
+export const Route = createFileRoute("/_authenticated/athletes")({
   head: () => ({
     meta: [
       { title: "Athletes | Football Rehab & Performance" },

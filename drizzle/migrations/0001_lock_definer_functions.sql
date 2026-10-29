@@ -1,0 +1,2 @@
+revoke execute on function public.has_role(uuid, public.app_role), public.is_staff(uuid), public.my_athlete_id(uuid), public.handle_new_user() from public, anon;
+revoke execute on function public.handle_new_user() from authenticated;

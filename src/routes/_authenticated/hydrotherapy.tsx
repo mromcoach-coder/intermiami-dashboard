@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PlaceholderPage } from "@/components/AppShell";
 
-export const Route = createFileRoute("/hydrotherapy")({
+export const Route = createFileRoute("/_authenticated/hydrotherapy")({
   head: () => ({
     meta: [
       { title: "Hydrotherapy | Football Rehab & Performance" },

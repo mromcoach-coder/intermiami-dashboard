@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PlaceholderPage } from "@/components/AppShell";
 
-export const Route = createFileRoute("/pilates-recovery")({
+export const Route = createFileRoute("/_authenticated/pilates-recovery")({
   head: () => ({
     meta: [
       { title: "Pilates & Recovery | Football Rehab & Performance" },
