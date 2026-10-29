@@ -17,6 +17,7 @@ import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedHydrotherapyRouteImport } from './routes/_authenticated/hydrotherapy'
 import { Route as AuthenticatedInjuryRegisterRouteImport } from './routes/_authenticated/injury-register'
 import { Route as AuthenticatedPilatesRecoveryRouteImport } from './routes/_authenticated/pilates-recovery'
+import { Route as AuthenticatedRecoveryProbeRouteImport } from './routes/_authenticated/recovery-probe'
 import { Route as AuthenticatedRehabilitationPlansRouteImport } from './routes/_authenticated/rehabilitation-plans'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
@@ -66,6 +67,12 @@ const AuthenticatedPilatesRecoveryRoute =
     path: '/pilates-recovery',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedRecoveryProbeRoute =
+  AuthenticatedRecoveryProbeRouteImport.update({
+    id: '/recovery-probe',
+    path: '/recovery-probe',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedRehabilitationPlansRoute =
   AuthenticatedRehabilitationPlansRouteImport.update({
     id: '/rehabilitation-plans',
@@ -108,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
   '/injury-register': typeof AuthenticatedInjuryRegisterRoute
   '/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
+  '/recovery-probe': typeof AuthenticatedRecoveryProbeRoute
   '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
@@ -122,6 +130,7 @@ export interface FileRoutesByTo {
   '/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
   '/injury-register': typeof AuthenticatedInjuryRegisterRoute
   '/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
+  '/recovery-probe': typeof AuthenticatedRecoveryProbeRoute
   '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
@@ -139,6 +148,7 @@ export interface FileRoutesById {
   '/_authenticated/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
   '/_authenticated/injury-register': typeof AuthenticatedInjuryRegisterRoute
   '/_authenticated/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
+  '/_authenticated/recovery-probe': typeof AuthenticatedRecoveryProbeRoute
   '/_authenticated/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/hydrotherapy'
     | '/injury-register'
     | '/pilates-recovery'
+    | '/recovery-probe'
     | '/rehabilitation-plans'
     | '/reports'
     | '/settings'
@@ -171,6 +182,7 @@ export interface FileRouteTypes {
     | '/hydrotherapy'
     | '/injury-register'
     | '/pilates-recovery'
+    | '/recovery-probe'
     | '/rehabilitation-plans'
     | '/reports'
     | '/settings'
@@ -187,6 +199,7 @@ export interface FileRouteTypes {
     | '/_authenticated/hydrotherapy'
     | '/_authenticated/injury-register'
     | '/_authenticated/pilates-recovery'
+    | '/_authenticated/recovery-probe'
     | '/_authenticated/rehabilitation-plans'
     | '/_authenticated/reports'
     | '/_authenticated/settings'
@@ -259,6 +272,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPilatesRecoveryRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/recovery-probe': {
+      id: '/_authenticated/recovery-probe'
+      path: '/recovery-probe'
+      fullPath: '/recovery-probe'
+      preLoaderRoute: typeof AuthenticatedRecoveryProbeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/rehabilitation-plans': {
       id: '/_authenticated/rehabilitation-plans'
       path: '/rehabilitation-plans'
@@ -310,6 +330,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedHydrotherapyRoute: typeof AuthenticatedHydrotherapyRoute
   AuthenticatedInjuryRegisterRoute: typeof AuthenticatedInjuryRegisterRoute
   AuthenticatedPilatesRecoveryRoute: typeof AuthenticatedPilatesRecoveryRoute
+  AuthenticatedRecoveryProbeRoute: typeof AuthenticatedRecoveryProbeRoute
   AuthenticatedRehabilitationPlansRoute: typeof AuthenticatedRehabilitationPlansRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
@@ -325,6 +346,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedHydrotherapyRoute: AuthenticatedHydrotherapyRoute,
   AuthenticatedInjuryRegisterRoute: AuthenticatedInjuryRegisterRoute,
   AuthenticatedPilatesRecoveryRoute: AuthenticatedPilatesRecoveryRoute,
+  AuthenticatedRecoveryProbeRoute: AuthenticatedRecoveryProbeRoute,
   AuthenticatedRehabilitationPlansRoute: AuthenticatedRehabilitationPlansRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
