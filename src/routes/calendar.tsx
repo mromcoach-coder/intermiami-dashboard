@@ -5,10 +5,10 @@ import { MonthCalendar } from "@/components/calendar/MonthCalendar";
 export const Route = createFileRoute("/calendar")({
   head: () => ({
     meta: [
-      { title: "Calendar | Aspire Academy" },
-      { name: "description", content: "Monthly calendar — Aspire Academy sports injury and rehabilitation management." },
-      { property: "og:title", content: "Calendar | Aspire Academy" },
-      { property: "og:description", content: "Monthly calendar — Aspire Academy sports injury and rehabilitation management." },
+      { title: "Calendar | Football Rehab & Performance" },
+      { name: "description", content: "Monthly calendar — Football Rehab & Performance sports injury and rehabilitation management." },
+      { property: "og:title", content: "Calendar | Football Rehab & Performance" },
+      { property: "og:description", content: "Monthly calendar — Football Rehab & Performance sports injury and rehabilitation management." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -20,7 +20,7 @@ function Page() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary-strong">
           <CalendarDays className="h-5 w-5" />
         </span>
         <div>

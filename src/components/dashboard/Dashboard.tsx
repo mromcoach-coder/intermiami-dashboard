@@ -24,10 +24,10 @@ const summary: { label: string; value: number; icon: LucideIcon; tone?: "alert" 
   { label: "Reviews due", value: 0, icon: ClipboardCheck },
 ];
 
-const phases = [
-  { label: "Early", value: 0 },
-  { label: "Intermediate", value: 0 },
-  { label: "Advanced / RTP", value: 0 },
+const phases: { label: string; value: number; icon?: LucideIcon }[] = [
+  { label: "Early rehabilitation", value: 0, icon: Sprout },
+  { label: "Intermediate rehabilitation", value: 0, icon: TrendingUp },
+  { label: "Advanced / return-to-play", value: 0, icon: Flag },
 ];
 
 const injuries: { label: string; value: number }[] = [];
@@ -51,13 +51,13 @@ const alerts: string[] = [];
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="rounded-2xl border border-border bg-card p-4">
-      <h2 className="font-display text-sm font-semibold text-foreground">{title}</h2>
+      <h2 className="font-display text-sm font-bold text-foreground">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
   );
 }
 
-function Bars({ items }: { items: { label: string; value: number }[] }) {
+function Bars({ items }: { items: { label: string; value: number; icon?: LucideIcon }[] }) {
   const max = Math.max(1, ...items.map((i) => i.value));
   if (items.length === 0) return <p className="text-xs text-muted-foreground">No data yet.</p>;
   return (
@@ -65,7 +65,7 @@ function Bars({ items }: { items: { label: string; value: number }[] }) {
       {items.map((i) => (
         <li key={i.label}>
           <div className="flex justify-between text-xs text-muted-foreground">
-            <span>{i.label}</span>
+            <span className="flex items-center gap-1.5">{i.icon && <i.icon className="h-3.5 w-3.5 text-primary-strong" aria-hidden="true" />}{i.label}</span>
             <span className="font-semibold text-foreground">{i.value}</span>
           </div>
           <div className="mt-1 h-2 rounded-full bg-muted">
@@ -89,7 +89,7 @@ export function Dashboard() {
       <div className="grid grid-cols-2 gap-3">
         {summary.map((s) => (
           <div key={s.label} className="rounded-2xl border border-border bg-card p-3">
-            <s.icon className={`h-4 w-4 ${s.tone === "alert" ? "text-destructive" : "text-primary"}`} />
+            <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${s.tone === "alert" ? "bg-destructive/10" : "bg-accent"}`}><s.icon className={`h-4 w-4 ${s.tone === "alert" ? "text-destructive" : "text-primary-strong"}`} /></span>
             <p className="mt-2 font-display text-2xl font-bold text-foreground">{s.value}</p>
             <p className="text-xs text-muted-foreground">{s.label}</p>
           </div>
@@ -104,7 +104,7 @@ export function Dashboard() {
           {todaySessions.length === 0 && <li className="py-2 text-xs text-muted-foreground">No data yet.</li>}
           {todaySessions.map((s) => (
             <li key={s.time} className="flex items-center gap-3 py-2 text-sm">
-              <span className="w-12 font-semibold text-primary">{s.time}</span>
+              <span className="w-12 font-semibold text-primary-strong">{s.time}</span>
               <span className="flex-1 text-foreground">{s.athlete}</span>
               <span className="text-xs text-muted-foreground">{s.type}</span>
             </li>

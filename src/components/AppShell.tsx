@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/nav";
+import { AppMark } from "@/components/brand/AppMark";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -18,12 +19,15 @@ export function AppShell({ children }: { children: ReactNode }) {
               type="button"
               aria-label="Open navigation"
               onClick={() => setOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground hover:bg-accent"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground hover:bg-accent"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="font-display text-base font-extrabold uppercase tracking-[0.2em] text-foreground">
-              Aspire<span className="font-light text-muted-foreground"> Academy</span>
+            <span className="flex items-center gap-2">
+              <AppMark />
+              <span className="font-display text-sm font-extrabold leading-tight text-foreground">
+                Football Rehab<span className="block text-[11px] font-medium text-muted-foreground">&amp; Performance</span>
+              </span>
             </span>
           </div>
           <div aria-label="Utility actions" className="flex items-center gap-2" />
@@ -40,13 +44,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         <aside
           aria-label="Main navigation"
           className={`fixed top-0 z-40 h-full w-72 bg-sidebar text-sidebar-foreground transition-transform duration-200 ${
-            open ? "translate-x-0" : "-translate-x-[110%]"
+            open ? "visible translate-x-0" : "invisible -translate-x-[110%]"
           }`}
           style={{ left: "max(0px, calc(50% - 215px))" }}
         >
           <div className="flex h-14 items-center justify-between border-b border-sidebar-border px-4">
-            <span className="font-display text-sm font-extrabold uppercase tracking-[0.2em]">
-              Aspire<span className="font-light opacity-70"> Academy</span>
+            <span className="flex items-center gap-2 font-display text-sm font-extrabold">
+              <AppMark className="h-7 w-7" />
+              <span>Football Rehab <span className="text-primary">&amp; Performance</span></span>
             </span>
             <button
               type="button"
@@ -83,7 +88,7 @@ export function PlaceholderPage({ to }: { to: string }) {
   return (
     <section>
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary-strong">
           <item.icon className="h-5 w-5" />
         </span>
         <div>
