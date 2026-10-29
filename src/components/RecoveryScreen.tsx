@@ -142,10 +142,41 @@ export function NotFoundScreen({
  * a blank page.
  */
 export function RecoveryOverlay() {
-  const router = useRouter({ warn: false });
-  const [failure, setFailure] = useEffect.state
-    ? [null, null]
-    : [null, null];
+  const [failure, setFailure] = useState<unknown>(null);
 
-  return null;
+  useEffect(() => {
+    const show = (error: unknown) => setFailure((current) => current ?? error);
+
+    // A script or stylesheet the browser could not fetch surfaces as a load
+    // event on the element itself, not as a thrown error.
+    const onResourceError = (event: Event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+      const isStylesheet =
+        target.tagName === "LINK" && (target as HTMLLinkElement).rel === "stylesheet";
+      if (target.tagName === "SCRIPT" || isStylesheet) {
+        show(new Error("Importing a module script failed."));
+      }
+    };
+
+    const onRejection = (event: PromiseRejectionEvent) => {
+      if (isModuleLoadFailure(event.reason)) show(event.reason);
+    };
+
+    window.addEventListener("error", onResourceError, true);
+    window.addEventListener("unhandledrejection", onRejection);
+    return () => {
+      window.removeEventListener("error", onResourceError, true);
+      window.removeEventListener("unhandledrejection", onRejection);
+    };
+  }, []);
+
+  if (failure == null) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] overflow-y-auto bg-background">
+      <RecoveryScreen error={failure} />
+    </div>
+  );
 }
+
