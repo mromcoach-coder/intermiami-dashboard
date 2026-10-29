@@ -21,6 +21,7 @@ export type Database = {
           full_name: string
           id: string
           jersey_number: number | null
+          photo_url: string | null
           position: string | null
           roster_source: string | null
           roster_status: string
@@ -34,6 +35,7 @@ export type Database = {
           full_name: string
           id?: string
           jersey_number?: number | null
+          photo_url?: string | null
           position?: string | null
           roster_source?: string | null
           roster_status?: string
@@ -47,6 +49,7 @@ export type Database = {
           full_name?: string
           id?: string
           jersey_number?: number | null
+          photo_url?: string | null
           position?: string | null
           roster_source?: string | null
           roster_status?: string
