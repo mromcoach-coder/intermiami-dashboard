@@ -4,10 +4,10 @@ import { PlaceholderPage } from "@/components/AppShell";
 export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
-      { title: "Settings | Aspire Academy" },
-      { name: "description", content: "Settings — Aspire Academy sports injury and rehabilitation management." },
-      { property: "og:title", content: "Settings | Aspire Academy" },
-      { property: "og:description", content: "Settings — Aspire Academy sports injury and rehabilitation management." },
+      { title: "Settings | Football Rehab & Performance" },
+      { name: "description", content: "Settings — Football Rehab & Performance sports injury and rehabilitation management." },
+      { property: "og:title", content: "Settings | Football Rehab & Performance" },
+      { property: "og:description", content: "Settings — Football Rehab & Performance sports injury and rehabilitation management." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

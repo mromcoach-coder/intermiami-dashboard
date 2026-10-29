@@ -83,7 +83,7 @@ export function PlaceholderPage({ to }: { to: string }) {
   return (
     <section>
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary-strong">
           <item.icon className="h-5 w-5" />
         </span>
         <div>

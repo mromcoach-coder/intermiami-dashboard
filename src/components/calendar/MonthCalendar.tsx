@@ -135,7 +135,7 @@ export function MonthCalendar() {
                   isSelected
                     ? "bg-primary font-semibold text-primary-foreground"
                     : isToday
-                      ? "border border-primary/40 font-semibold text-primary"
+                      ? "border border-2 border-primary font-semibold text-primary-strong"
                       : cell.inMonth
                         ? "text-foreground hover:bg-accent"
                         : "text-muted-foreground/50 hover:bg-accent"

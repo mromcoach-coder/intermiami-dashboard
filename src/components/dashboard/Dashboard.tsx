@@ -89,7 +89,7 @@ export function Dashboard() {
       <div className="grid grid-cols-2 gap-3">
         {summary.map((s) => (
           <div key={s.label} className="rounded-2xl border border-border bg-card p-3">
-            <s.icon className={`h-4 w-4 ${s.tone === "alert" ? "text-destructive" : "text-primary"}`} />
+            <s.icon className={`h-4 w-4 ${s.tone === "alert" ? "text-destructive" : "text-primary-strong"}`} />
             <p className="mt-2 font-display text-2xl font-bold text-foreground">{s.value}</p>
             <p className="text-xs text-muted-foreground">{s.label}</p>
           </div>
@@ -104,7 +104,7 @@ export function Dashboard() {
           {todaySessions.length === 0 && <li className="py-2 text-xs text-muted-foreground">No data yet.</li>}
           {todaySessions.map((s) => (
             <li key={s.time} className="flex items-center gap-3 py-2 text-sm">
-              <span className="w-12 font-semibold text-primary">{s.time}</span>
+              <span className="w-12 font-semibold text-primary-strong">{s.time}</span>
               <span className="flex-1 text-foreground">{s.athlete}</span>
               <span className="text-xs text-muted-foreground">{s.type}</span>
             </li>
