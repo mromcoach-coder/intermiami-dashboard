@@ -57,6 +57,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <BootFallback />
         <Scripts />
       </body>
     </html>
@@ -66,6 +67,13 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+
+  // The pre-boot fallback panel only steps aside once React is actually up.
+  useEffect(() => {
+    window.__appBooted = true;
+    dismissBootFallback();
+  }, []);
+
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
@@ -79,6 +87,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <Outlet />
       <Toaster />
+      <RecoveryOverlay />
     </QueryClientProvider>
   );
 }
