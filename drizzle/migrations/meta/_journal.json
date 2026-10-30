@@ -29,6 +29,13 @@
       "when": 1793308404846,
       "tag": "0003_wellness_surveys",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793340866448,
+      "tag": "0004_athlete_management",
+      "breakpoints": true
     }
   ]
 }
