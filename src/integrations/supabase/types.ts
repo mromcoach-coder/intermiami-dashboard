@@ -235,35 +235,91 @@ export type Database = {
         }
         Relationships: []
       }
+      rehab_exercises: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          duration_minutes: number | null
+          id: string
+          instructions: string | null
+          name: string
+          plan_id: string
+          reps: number | null
+          sets: number | null
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          duration_minutes?: number | null
+          id?: string
+          instructions?: string | null
+          name: string
+          plan_id: string
+          reps?: number | null
+          sets?: number | null
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          duration_minutes?: number | null
+          id?: string
+          instructions?: string | null
+          name?: string
+          plan_id?: string
+          reps?: number | null
+          sets?: number | null
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rehab_exercises_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "rehab_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       rehab_plans: {
         Row: {
           athlete_id: string
+          athlete_instructions: string | null
           created_at: string
           created_by: string | null
           id: string
           injury_id: string | null
           next_review: string | null
           phase: string
+          plan_name: string | null
           status: string
         }
         Insert: {
           athlete_id: string
+          athlete_instructions?: string | null
           created_at?: string
           created_by?: string | null
           id?: string
           injury_id?: string | null
           next_review?: string | null
           phase: string
+          plan_name?: string | null
           status?: string
         }
         Update: {
           athlete_id?: string
+          athlete_instructions?: string | null
           created_at?: string
           created_by?: string | null
           id?: string
           injury_id?: string | null
           next_review?: string | null
           phase?: string
+          plan_name?: string | null
           status?: string
         }
         Relationships: [
@@ -694,6 +750,16 @@ export type Database = {
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       is_wellness_staff: { Args: { _user_id: string }; Returns: boolean }
       my_athlete_id: { Args: { _user_id: string }; Returns: string }
+      my_injury_summary: {
+        Args: never
+        Returns: {
+          category: string
+          expected_return: string
+          id: string
+          registered_on: string
+          status: string
+        }[]
+      }
       save_wellness_survey: {
         Args: {
           _answers: Json
