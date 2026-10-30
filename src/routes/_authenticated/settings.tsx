@@ -60,12 +60,12 @@ function Page() {
     for (const r of user.roles) {
       if (r !== role) {
         const { error } = await supabase.from("user_roles").delete().eq("user_id", user.id).eq("role", r as AppRole);
-        if (error) return toast.error(error.message);
+        if (error) { toast.error(error.message); return; }
       }
     }
     if (role && !user.roles.includes(role)) {
       const { error } = await supabase.from("user_roles").insert({ user_id: user.id, role: role as AppRole });
-      if (error) return toast.error(error.message);
+      if (error) { toast.error(error.message); return; }
     }
     toast.success("Role updated");
     qc.invalidateQueries();
@@ -74,11 +74,11 @@ function Page() {
   async function link(user: AppUser, athleteId: string) {
     if (user.athlete_id) {
       const { error } = await supabase.from("athletes").update({ user_id: null }).eq("id", user.athlete_id);
-      if (error) return toast.error(error.message);
+      if (error) { toast.error(error.message); return; }
     }
     if (athleteId) {
       const { error } = await supabase.from("athletes").update({ user_id: user.id }).eq("id", athleteId);
-      if (error) return toast.error(error.message);
+      if (error) { toast.error(error.message); return; }
     }
     toast.success("Athlete link updated");
     qc.invalidateQueries();
