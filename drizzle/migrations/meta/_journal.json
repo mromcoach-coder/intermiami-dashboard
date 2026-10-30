@@ -78,6 +78,13 @@
       "when": 1793386888697,
       "tag": "0010_add_doctor_role",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793386917962,
+      "tag": "0011_role_admin_and_account_linking",
+      "breakpoints": true
     }
   ]
 }

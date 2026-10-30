@@ -740,6 +740,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_manage_roles: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -749,6 +750,17 @@ export type Database = {
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       is_wellness_staff: { Args: { _user_id: string }; Returns: boolean }
+      list_app_users: {
+        Args: never
+        Returns: {
+          athlete_id: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          roles: string[]
+        }[]
+      }
       my_athlete_id: { Args: { _user_id: string }; Returns: string }
       my_injury_summary: {
         Args: never
