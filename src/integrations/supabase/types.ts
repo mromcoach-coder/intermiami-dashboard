@@ -104,8 +104,10 @@ export type Database = {
           created_at: string
           created_by: string | null
           description: string | null
+          expected_return: string | null
           id: string
           registered_on: string
+          resolved_on: string | null
           responsible_staff: string | null
           status: string
         }
@@ -115,8 +117,10 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          expected_return?: string | null
           id?: string
           registered_on?: string
+          resolved_on?: string | null
           responsible_staff?: string | null
           status?: string
         }
@@ -126,8 +130,10 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          expected_return?: string | null
           id?: string
           registered_on?: string
+          resolved_on?: string | null
           responsible_staff?: string | null
           status?: string
         }
@@ -137,6 +143,64 @@ export type Database = {
             columns: ["athlete_id"]
             isOneToOne: false
             referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      medical_followups: {
+        Row: {
+          athlete_id: string
+          created_at: string
+          created_by: string | null
+          followup_date: string
+          id: string
+          injury_id: string | null
+          next_followup: string | null
+          note: string
+          surgery_id: string | null
+        }
+        Insert: {
+          athlete_id: string
+          created_at?: string
+          created_by?: string | null
+          followup_date?: string
+          id?: string
+          injury_id?: string | null
+          next_followup?: string | null
+          note: string
+          surgery_id?: string | null
+        }
+        Update: {
+          athlete_id?: string
+          created_at?: string
+          created_by?: string | null
+          followup_date?: string
+          id?: string
+          injury_id?: string | null
+          next_followup?: string | null
+          note?: string
+          surgery_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "medical_followups_athlete_id_fkey"
+            columns: ["athlete_id"]
+            isOneToOne: false
+            referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "medical_followups_injury_id_fkey"
+            columns: ["injury_id"]
+            isOneToOne: false
+            referencedRelation: "injuries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "medical_followups_surgery_id_fkey"
+            columns: ["surgery_id"]
+            isOneToOne: false
+            referencedRelation: "surgeries"
             referencedColumns: ["id"]
           },
         ]
@@ -285,6 +349,63 @@ export type Database = {
             columns: ["athlete_id"]
             isOneToOne: false
             referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      surgeries: {
+        Row: {
+          athlete_id: string
+          created_at: string
+          created_by: string | null
+          hospital: string | null
+          id: string
+          injury_id: string | null
+          notes: string | null
+          procedure: string
+          status: string
+          surgeon: string | null
+          surgery_date: string
+        }
+        Insert: {
+          athlete_id: string
+          created_at?: string
+          created_by?: string | null
+          hospital?: string | null
+          id?: string
+          injury_id?: string | null
+          notes?: string | null
+          procedure: string
+          status?: string
+          surgeon?: string | null
+          surgery_date: string
+        }
+        Update: {
+          athlete_id?: string
+          created_at?: string
+          created_by?: string | null
+          hospital?: string | null
+          id?: string
+          injury_id?: string | null
+          notes?: string | null
+          procedure?: string
+          status?: string
+          surgeon?: string | null
+          surgery_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "surgeries_athlete_id_fkey"
+            columns: ["athlete_id"]
+            isOneToOne: false
+            referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "surgeries_injury_id_fkey"
+            columns: ["injury_id"]
+            isOneToOne: false
+            referencedRelation: "injuries"
             referencedColumns: ["id"]
           },
         ]
