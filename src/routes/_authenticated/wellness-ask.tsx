@@ -59,7 +59,7 @@ function Page() {
         </button>
       </WPanel>
       {res && (
-        <WPanel title="Answer" subtitle={res.ok ? `Based on ${res.records} submitted surveys (${res.from} → ${res.to}). AI-generated — verify before acting.` : undefined}>
+        <WPanel title="Answer" {...(res.ok ? { subtitle: `Based on ${res.records} submitted surveys (${res.from} → ${res.to}). AI-generated — verify before acting.` } : {})}>
           {res.ok ? <p className="whitespace-pre-wrap text-sm text-foreground">{res.answer}</p> : <p className="text-sm text-destructive">{res.error}</p>}
         </WPanel>
       )}
