@@ -154,5 +154,6 @@
   #wellness-report, #wellness-report * { visibility: visible; }
   #wellness-report { position: absolute; left: 0; top: 0; width: 100%; }
   html, body { background: white !important; }
+  body *:not(#wellness-report):not(#wellness-report *) { background: transparent !important; box-shadow: none !important; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
