@@ -8,7 +8,7 @@ import { NotFoundScreen, RecoveryScreen } from "@/components/RecoveryScreen";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useMe } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { allAthletesQuery, fmtDate, INJURY_CATEGORIES } from "@/lib/data";
+import { allAthletesQuery, fmtDate, INJURY_CATEGORIES, SURGERY_STATUS } from "@/lib/data";
 
 export const Route = createFileRoute("/_authenticated/athletes_/$athleteId_/medical")({
   head: () => ({
@@ -26,7 +26,6 @@ export const Route = createFileRoute("/_authenticated/athletes_/$athleteId_/medi
   notFoundComponent: () => <NotFoundScreen title="Athlete not found" />,
 });
 
-const SURGERY_STATUS = { scheduled: "Scheduled", completed: "Completed", recovering: "Recovering", cleared: "Cleared" } as const;
 const field = "mt-1 h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring";
 const lbl = "block text-xs font-medium text-muted-foreground";
 const btn = "inline-flex h-11 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-60";
@@ -62,6 +61,8 @@ function Page() {
     qc.invalidateQueries({ queryKey: ["medical-register", athleteId] });
     qc.invalidateQueries({ queryKey: ["athlete-medical", athleteId] });
     qc.invalidateQueries({ queryKey: ["injuries"] });
+    qc.invalidateQueries({ queryKey: ["surgeries"] });
+    qc.invalidateQueries({ queryKey: ["medical_followups"] });
   };
 
   const resolve = useMutation({

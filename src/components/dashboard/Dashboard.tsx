@@ -27,6 +27,8 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   athletesQuery,
   injuriesQuery,
+  surgeriesQuery,
+  SURGERY_STATUS,
   plansQuery,
   sessionsQuery,
   reviewsQuery,
@@ -86,6 +88,7 @@ export function Dashboard() {
   const { data: me } = useMe();
   const athletes = useQuery(athletesQuery).data ?? [];
   const injuries = useQuery(injuriesQuery).data ?? [];
+  const surgeries = useQuery({ ...surgeriesQuery, enabled: !!me?.isStaff }).data ?? [];
   const plans = useQuery(plansQuery).data ?? [];
   const sessions = useQuery(sessionsQuery).data ?? [];
   const reviews = useQuery(reviewsQuery).data ?? [];
@@ -431,6 +434,24 @@ export function Dashboard() {
             </ul>
           )}
         </Panel>
+        {isStaff && (
+          <Panel title="Recent surgeries">
+            {surgeries.length === 0 ? <Empty>No surgeries registered.</Empty> : (
+              <ul className="divide-y divide-border">
+                {surgeries.slice(0, 6).map((x) => (
+                  <li key={x.id} className="flex items-center gap-3 py-2.5 text-sm">
+                    <Avatar name={name(x.athlete_id)} photoUrl={photo(x.athlete_id)} className="h-10 w-10 text-xs" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-medium text-foreground">{name(x.athlete_id)}</p>
+                      <p className="truncate text-xs text-muted-foreground">{x.procedure} · {SURGERY_STATUS[x.status as keyof typeof SURGERY_STATUS]}</p>
+                    </div>
+                    <span className="text-xs text-muted-foreground">{fmtDate(x.surgery_date)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+        )}
       </div>
 
       {dialog.open && (

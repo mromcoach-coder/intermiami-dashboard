@@ -91,3 +91,15 @@ export function athleteHealth(id: string, injuries: Injury[], plans: RehabPlan[]
   const plan = plans.find((p) => p.athlete_id === id && p.status !== "completed");
   return { injured, phase: (plan?.phase ?? null) as keyof typeof PHASES | null };
 }
+
+export type Surgery = Tables<"surgeries">;
+export type Followup = Tables<"medical_followups">;
+export const SURGERY_STATUS = { scheduled: "Scheduled", completed: "Completed", recovering: "Recovering", cleared: "Cleared" } as const;
+export const surgeriesQuery = queryOptions({
+  queryKey: ["surgeries"],
+  queryFn: () => all<Surgery>(supabase.from("surgeries").select("*").order("surgery_date", { ascending: false })),
+});
+export const followupsQuery = queryOptions({
+  queryKey: ["medical_followups"],
+  queryFn: () => all<Followup>(supabase.from("medical_followups").select("*").order("followup_date", { ascending: false })),
+});
