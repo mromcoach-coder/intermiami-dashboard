@@ -103,3 +103,25 @@ export const followupsQuery = queryOptions({
   queryKey: ["medical_followups"],
   queryFn: () => all<Followup>(supabase.from("medical_followups").select("*").order("followup_date", { ascending: false })),
 });
+
+/** Date with time of day, used by the per-athlete session log. */
+export function fmtDateTime(d: string | Date) {
+  return new Date(d).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+
+/** Totals for one athlete's sessions; only completed sessions carry minutes, load and effort. */
+export function sessionSummary(sessions: Session[]) {
+  const done = sessions.filter((s) => s.status === "completed");
+  const missed = sessions.filter((s) => s.status === "missed");
+  const withRpe = done.filter((s) => s.rpe != null);
+  const attended = done.length + missed.length;
+  return {
+    total: sessions.length,
+    completed: done.length,
+    missed: missed.length,
+    minutes: done.reduce((t, s) => t + (s.duration_minutes ?? 0), 0),
+    load: done.reduce((t, s) => t + (s.session_load ?? 0), 0),
+    avgRpe: withRpe.length ? Math.round((withRpe.reduce((t, s) => t + (s.rpe ?? 0), 0) / withRpe.length) * 10) / 10 : null,
+    attendance: attended ? Math.round((done.length / attended) * 100) : null,
+  };
+}
