@@ -301,7 +301,7 @@ export function Dashboard() {
             <>
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full">
-                  <thead className="border-b border-border"><tr><th className={th}>Time</th><th className={th}>Athlete</th><th className={th}>Type</th><th className={th}>Location</th><th className={th}>Staff</th><th className={th}>Status</th>{isStaff && <th className={th}><span className="sr-only">Actions</span></th>}</tr></thead>
+                  <thead className="border-b border-border"><tr><th className={th}>Time</th><th className={th}>Athlete</th><th className={th}>Type</th><th className={th}>Location</th><th className={th}>Staff</th><th className={th}>Duration</th><th className={th}>Load</th><th className={th}>Status</th>{isStaff && <th className={th}><span className="sr-only">Actions</span></th>}</tr></thead>
                   <tbody className="divide-y divide-border">
                     {today.map((s) => (
                       <tr key={s.id}>
@@ -310,6 +310,8 @@ export function Dashboard() {
                         <td className={td}>{SESSION_TYPES[s.session_type as SessionType]}</td>
                         <td className={td}>{s.location || "—"}</td>
                         <td className={td}>{s.staff_name || "—"}</td>
+                        <td className={td}>{s.duration_minutes ? `${s.duration_minutes} min` : "—"}</td>
+                        <td className={td} title={s.comment ?? undefined}>{s.session_load ?? "—"}{s.rpe ? <span className="text-xs text-muted-foreground"> (RPE {s.rpe})</span> : null}</td>
                         <td className={td}><Pill tone={STATUS_TONE[s.status] ?? "muted"}>{SESSION_STATUS[s.status as keyof typeof SESSION_STATUS]}</Pill></td>
                         {isStaff && (
                           <td className={td}>
@@ -331,7 +333,8 @@ export function Dashboard() {
                       <span className="flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground"><Avatar name={name(s.athlete_id)} photoUrl={photo(s.athlete_id)} className="h-9 w-9 text-xs" /><span className="truncate">{new Date(s.starts_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} · {name(s.athlete_id)}</span></span>
                       <Pill tone={STATUS_TONE[s.status] ?? "muted"}>{SESSION_STATUS[s.status as keyof typeof SESSION_STATUS]}</Pill>
                     </div>
-                    <p className="mt-1 text-xs text-muted-foreground">{SESSION_TYPES[s.session_type as SessionType]} · {s.location || "No location"} · {s.staff_name || "No staff"}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{SESSION_TYPES[s.session_type as SessionType]} · {s.location || "No location"} · {s.staff_name || "No staff"}{s.duration_minutes ? ` · ${s.duration_minutes} min` : ""}{s.session_load ? ` · load ${s.session_load}` : ""}</p>
+                    {s.comment && <p className="mt-1 text-xs text-foreground">{s.comment}</p>}
                     {isStaff && (
                       <div className="mt-2 flex gap-2">
                         <button onClick={() => setDialog({ open: true, session: s })} className="h-10 flex-1 rounded-lg border border-border text-xs font-medium">Edit</button>

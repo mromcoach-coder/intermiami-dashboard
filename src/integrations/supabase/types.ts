@@ -324,10 +324,14 @@ export type Database = {
       sessions: {
         Row: {
           athlete_id: string
+          comment: string | null
           created_at: string
           created_by: string | null
+          duration_minutes: number | null
           id: string
           location: string | null
+          rpe: number | null
+          session_load: number | null
           session_type: string
           staff_name: string | null
           starts_at: string
@@ -335,10 +339,14 @@ export type Database = {
         }
         Insert: {
           athlete_id: string
+          comment?: string | null
           created_at?: string
           created_by?: string | null
+          duration_minutes?: number | null
           id?: string
           location?: string | null
+          rpe?: number | null
+          session_load?: number | null
           session_type: string
           staff_name?: string | null
           starts_at: string
@@ -346,10 +354,14 @@ export type Database = {
         }
         Update: {
           athlete_id?: string
+          comment?: string | null
           created_at?: string
           created_by?: string | null
+          duration_minutes?: number | null
           id?: string
           location?: string | null
+          rpe?: number | null
+          session_load?: number | null
           session_type?: string
           staff_name?: string | null
           starts_at?: string
