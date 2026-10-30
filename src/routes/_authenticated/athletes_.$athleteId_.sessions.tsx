@@ -1,0 +1,169 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowLeft, Lock } from "lucide-react";
+import type { ReactNode } from "react";
+import { Avatar } from "@/components/AppShell";
+import { NotFoundScreen, RecoveryScreen } from "@/components/RecoveryScreen";
+import { useMe } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { allAthletesQuery, fmtDateTime, sessionSummary, SESSION_STATUS, SESSION_TYPES, type Session } from "@/lib/data";
+
+export const Route = createFileRoute("/_authenticated/athletes_/$athleteId_/sessions")({
+  head: () => ({
+    meta: [
+      { title: "Athlete sessions | Football Rehab & Performance" },
+      { name: "description", content: "Per-athlete session log with dates, type, duration, effort and comments." },
+      { property: "og:title", content: "Athlete sessions | Football Rehab & Performance" },
+      { property: "og:description", content: "Per-athlete session log with dates, type, duration, effort and comments." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: Page,
+  errorComponent: ({ error, reset }) => <RecoveryScreen error={error} reset={reset} title="The session log didn't load" />,
+  notFoundComponent: () => <NotFoundScreen title="Athlete not found" />,
+});
+
+const STATUS_PILL: Record<string, string> = {
+  scheduled: "border border-border text-muted-foreground",
+  in_progress: "border border-primary-strong/40 text-primary-strong",
+  completed: "bg-primary/15 text-primary-strong",
+  missed: "border border-destructive/40 text-destructive",
+  cancelled: "border border-border text-muted-foreground line-through",
+};
+
+function Page() {
+  const { athleteId } = Route.useParams();
+  const { data: me } = useMe();
+  const { data: athletes = [], isLoading } = useQuery(allAthletesQuery);
+  const athlete = athletes.find((a) => a.id === athleteId);
+  // Database rules already limit session rows to staff and to each athlete's own record;
+  // this only decides whether to say "no sessions" or "not available to your account".
+  const canView = !!me?.isStaff || (!!athlete && athlete.user_id === me?.id);
+
+  const log = useQuery({
+    queryKey: ["athlete-sessions", athleteId],
+    enabled: canView,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("sessions")
+        .select("*")
+        .eq("athlete_id", athleteId)
+        .order("starts_at", { ascending: false });
+      if (error) throw new Error(error.message);
+      return data ?? [];
+    },
+  });
+
+  if (isLoading) return <p className="text-sm text-muted-foreground">Loading…</p>;
+  if (!athlete) return <p className="text-sm text-muted-foreground">Athlete not found or not available to your account.</p>;
+
+  return (
+    <div className="space-y-4">
+      <Link to="/athletes/$athleteId" params={{ athleteId }} className="inline-flex min-h-10 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="h-4 w-4" /> {athlete.full_name}
+      </Link>
+
+      <header className="flex items-center gap-4">
+        <Avatar name={athlete.full_name} photoUrl={athlete.photo_url} className="h-16 w-16 text-lg" />
+        <div className="min-w-0">
+          <h1 className="font-display text-xl font-bold text-foreground">Training sessions</h1>
+          <p className="truncate text-sm text-muted-foreground">{athlete.full_name} · {athlete.athlete_code}</p>
+        </div>
+      </header>
+
+      {!canView ? (
+        <p className="flex items-center gap-2 rounded-xl border border-dashed border-border bg-card p-4 text-sm text-muted-foreground">
+          <Lock className="h-4 w-4 shrink-0" /> Only authorised staff and the athlete themselves can view this session log.
+        </p>
+      ) : log.isLoading ? (
+        <p className="text-sm text-muted-foreground">Loading sessions…</p>
+      ) : log.error ? (
+        <p className="text-sm text-destructive">{log.error.message}</p>
+      ) : (
+        <SessionLog sessions={log.data ?? []} />
+      )}
+    </div>
+  );
+}
+
+function SessionLog({ sessions }: { sessions: Session[] }) {
+  const now = Date.now();
+  const upcoming = sessions
+    .filter((s) => (s.status === "scheduled" || s.status === "in_progress") && new Date(s.starts_at).getTime() >= now)
+    .reverse();
+  const history = sessions.filter((s) => !upcoming.includes(s));
+  const t = sessionSummary(sessions);
+
+  if (sessions.length === 0) {
+    return (
+      <p className="rounded-2xl border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
+        No sessions recorded for this athlete yet. Staff book them from the dashboard.
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <Stat label="Sessions" value={String(t.total)} />
+        <Stat label="Completed" value={String(t.completed)} />
+        <Stat label="Attendance" value={t.attendance == null ? "—" : `${t.attendance}%`} />
+        <Stat label="Minutes" value={t.minutes ? String(t.minutes) : "—"} />
+        <Stat label="Total load" value={t.load ? String(t.load) : "—"} />
+        <Stat label="Avg effort" value={t.avgRpe == null ? "—" : `RPE ${t.avgRpe}`} />
+      </div>
+
+      <Section title="Upcoming">
+        {upcoming.length ? upcoming.map((s) => <Row key={s.id} s={s} />) : <p className="text-sm text-muted-foreground">No upcoming sessions.</p>}
+      </Section>
+
+      <Section title="Session history">
+        {history.length ? history.map((s) => <Row key={s.id} s={s} />) : <p className="text-sm text-muted-foreground">No past sessions yet.</p>}
+      </Section>
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-xl border border-border bg-card p-3">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="font-display text-lg font-bold text-foreground">{value}</p>
+    </div>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="rounded-2xl border border-border bg-card p-4 md:p-5">
+      <h2 className="font-display text-base font-bold text-foreground">{title}</h2>
+      <ul className="mt-1 divide-y divide-border">{children}</ul>
+    </section>
+  );
+}
+
+function Row({ s }: { s: Session }) {
+  return (
+    <li className="py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-medium text-foreground">
+          {SESSION_TYPES[s.session_type as keyof typeof SESSION_TYPES] ?? s.session_type}
+        </p>
+        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_PILL[s.status] ?? "border border-border text-muted-foreground"}`}>
+          {SESSION_STATUS[s.status as keyof typeof SESSION_STATUS] ?? s.status}
+        </span>
+      </div>
+      <p className="mt-0.5 text-xs text-muted-foreground">
+        {fmtDateTime(s.starts_at)}
+        {s.location ? ` · ${s.location}` : ""}
+        {s.staff_name ? ` · ${s.staff_name}` : ""}
+      </p>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Duration {s.duration_minutes != null ? `${s.duration_minutes} min` : "not recorded"} · Effort{" "}
+        {s.rpe != null ? `RPE ${s.rpe}` : "not recorded"} · Load {s.session_load != null ? s.session_load : "—"}
+      </p>
+      {s.comment && <p className="mt-1.5 text-sm text-foreground">{s.comment}</p>}
+    </li>
+  );
+}
