@@ -76,3 +76,18 @@ export function isSameDay(a: Date, b: Date) {
 export function fmtDate(d: string | Date) {
   return new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
+
+/** Every athlete including archived ones (staff use; archived rows keep their history). */
+export const allAthletesQuery = queryOptions({
+  queryKey: ["athletes", "all"],
+  queryFn: () => all<Athlete>(supabase.from("athletes").select("*").order("full_name")),
+});
+
+export const ROSTER_STATUS = { active: "Active", inactive: "Inactive", loan: "On loan" } as const;
+
+/** Injury status + current rehab phase for one athlete, from its own rows. */
+export function athleteHealth(id: string, injuries: Injury[], plans: RehabPlan[]) {
+  const injured = injuries.some((i) => i.athlete_id === id && i.status === "active");
+  const plan = plans.find((p) => p.athlete_id === id && p.status !== "completed");
+  return { injured, phase: (plan?.phase ?? null) as keyof typeof PHASES | null };
+}

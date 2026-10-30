@@ -1,12 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Lock } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowLeft, Archive, ArchiveRestore, Lock, Pencil } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { AthleteDialog } from "@/components/athletes/AthleteDialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Avatar } from "@/components/AppShell";
 import { NotFoundScreen, RecoveryScreen } from "@/components/RecoveryScreen";
 import { useMe } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { athletesQuery, fmtDate, PHASES, PLAN_STATUS, SESSION_STATUS, SESSION_TYPES } from "@/lib/data";
+import { allAthletesQuery, fmtDate, ROSTER_STATUS, PHASES, PLAN_STATUS, SESSION_STATUS, SESSION_TYPES } from "@/lib/data";
 
 export const Route = createFileRoute("/_authenticated/athletes_/$athleteId")({
   head: () => ({
@@ -44,7 +48,19 @@ const None = ({ children }: { children: ReactNode }) => <p className="text-muted
 function AthletePage() {
   const { athleteId } = Route.useParams();
   const { data: me } = useMe();
-  const { data: athletes = [], isLoading } = useQuery(athletesQuery);
+  const { data: athletes = [], isLoading } = useQuery(allAthletesQuery);
+  const qc = useQueryClient();
+  const [editing, setEditing] = useState(false);
+  const [confirmArchive, setConfirmArchive] = useState(false);
+  const archive = useMutation({
+    mutationFn: async (value: boolean) => {
+      const { error } = await supabase.from("athletes").update({ archived: value, updated_at: new Date().toISOString() }).eq("id", athleteId);
+      if (error) throw new Error(error.message);
+      return value;
+    },
+    onSuccess: (v) => { qc.invalidateQueries({ queryKey: ["athletes"] }); toast.success(v ? "Athlete archived" : "Athlete restored"); setConfirmArchive(false); },
+    onError: (e) => toast.error(e.message),
+  });
   const athlete = athletes.find((a) => a.id === athleteId);
   const isStaff = !!me?.isStaff;
 
@@ -57,7 +73,7 @@ function AthletePage() {
         supabase.from("injuries").select("*").eq("athlete_id", athleteId).order("registered_on", { ascending: false }),
         supabase.from("rehab_plans").select("*").eq("athlete_id", athleteId),
         supabase.from("reviews").select("*").eq("athlete_id", athleteId).order("scheduled_for"),
-        supabase.from("sessions").select("*").eq("athlete_id", athleteId).order("starts_at", { ascending: false }).limit(10),
+        supabase.from("sessions").select("*").eq("athlete_id", athleteId).order("starts_at", { ascending: false }),
         supabase.from("clinical_notes").select("*").eq("athlete_id", athleteId).order("created_at", { ascending: false }),
       ]);
       return { injuries: inj.data ?? [], plans: plans.data ?? [], reviews: rev.data ?? [], sessions: ses.data ?? [], notes: notes.data ?? [] };
@@ -83,6 +99,32 @@ function AthletePage() {
         </div>
       </header>
 
+      {isStaff && (
+        <div className="flex flex-wrap gap-2">
+          <button onClick={() => setEditing(true)} className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground"><Pencil className="h-4 w-4" /> Edit profile</button>
+          {athlete.archived ? (
+            <button onClick={() => archive.mutate(false)} disabled={archive.isPending} className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground"><ArchiveRestore className="h-4 w-4" /> Restore</button>
+          ) : (
+            <button onClick={() => setConfirmArchive(true)} className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-destructive/40 bg-card px-4 text-sm font-semibold text-destructive"><Archive className="h-4 w-4" /> Archive</button>
+          )}
+        </div>
+      )}
+
+      <Block title="Athlete information">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
+          {([
+            ["Athlete ID", athlete.athlete_code],
+            ["Sport", athlete.sport],
+            ["Team", athlete.team],
+            ["Position or event", athlete.position ?? "—"],
+            ["Status", athlete.archived ? "Archived" : (ROSTER_STATUS[athlete.roster_status as keyof typeof ROSTER_STATUS] ?? athlete.roster_status)],
+            ["Number", athlete.jersey_number != null ? `#${athlete.jersey_number}` : "—"],
+          ] as const).map(([k, v]) => (
+            <div key={k}><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-medium text-foreground">{v}</dd></div>
+          ))}
+        </dl>
+      </Block>
+
       {!isStaff ? (
         <p className="flex items-center gap-2 rounded-xl border border-dashed border-border bg-card p-4 text-sm text-muted-foreground">
           <Lock className="h-4 w-4 shrink-0" /> Medical information is only visible to authorised staff.
@@ -90,8 +132,22 @@ function AthletePage() {
       ) : medical.isLoading ? (
         <p className="text-sm text-muted-foreground">Loading medical records…</p>
       ) : (
+        <div className="space-y-3">
+        <h2 className="flex items-center gap-2 font-display text-lg font-bold text-foreground"><Lock className="h-4 w-4" /> Confidential clinical information</h2>
         <div className="grid gap-4 lg:grid-cols-2">
-          <Block title="Injuries">
+          <Block title="Current injuries">
+            {m?.injuries.filter((i) => i.status === "active").length ? (
+              <ul className="divide-y divide-border">
+                {m.injuries.filter((i) => i.status === "active").map((i) => (
+                  <li key={i.id} className="py-2">
+                    <p className="font-medium text-foreground">{i.category}</p>
+                    <p className="text-xs text-muted-foreground">Since {fmtDate(i.registered_on)}{i.description ? ` · ${i.description}` : ""}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : <None>No current injuries.</None>}
+          </Block>
+          <Block title="Injury history">
             {m?.injuries.length ? (
               <ul className="divide-y divide-border">
                 {m.injuries.map((i) => (
@@ -127,17 +183,39 @@ function AthletePage() {
               </ul>
             ) : <None>No reviews scheduled.</None>}
           </Block>
-          <Block title="Recent sessions">
-            {m?.sessions.length ? (
+          <Block title="Scheduled sessions">
+            {m?.sessions.filter((x) => x.status === "scheduled" && new Date(x.starts_at) >= new Date()).length ? (
               <ul className="divide-y divide-border">
-                {m.sessions.map((s) => (
-                  <li key={s.id} className="py-2">
-                    <p className="font-medium text-foreground">{SESSION_TYPES[s.session_type as keyof typeof SESSION_TYPES]}</p>
-                    <p className="text-xs text-muted-foreground">{fmtDate(s.starts_at)} · {SESSION_STATUS[s.status as keyof typeof SESSION_STATUS]}</p>
+                {m.sessions.filter((x) => x.status === "scheduled" && new Date(x.starts_at) >= new Date()).reverse().map((x) => (
+                  <li key={x.id} className="py-2">
+                    <p className="font-medium text-foreground">{SESSION_TYPES[x.session_type as keyof typeof SESSION_TYPES]}</p>
+                    <p className="text-xs text-muted-foreground">{fmtDate(x.starts_at)}{x.location ? ` · ${x.location}` : ""}</p>
                   </li>
                 ))}
               </ul>
-            ) : <None>No sessions recorded.</None>}
+            ) : <None>No upcoming sessions.</None>}
+          </Block>
+          <Block title="Attendance">
+            {(() => {
+              const done = m?.sessions.filter((x) => x.status === "completed").length ?? 0;
+              const missed = m?.sessions.filter((x) => x.status === "missed").length ?? 0;
+              const total = done + missed;
+              return total === 0 ? <None>No attended or missed sessions yet.</None> : (
+                <p className="text-foreground"><span className="font-display text-2xl font-bold">{Math.round((done / total) * 100)}%</span> attended · {done} completed, {missed} missed</p>
+              );
+            })()}
+          </Block>
+          <Block title="Progress history">
+            {m?.sessions.filter((x) => x.status !== "scheduled").length ? (
+              <ul className="divide-y divide-border">
+                {m.sessions.filter((x) => x.status !== "scheduled").slice(0, 15).map((x) => (
+                  <li key={x.id} className="py-2">
+                    <p className="font-medium text-foreground">{SESSION_TYPES[x.session_type as keyof typeof SESSION_TYPES]}</p>
+                    <p className="text-xs text-muted-foreground">{fmtDate(x.starts_at)} · {SESSION_STATUS[x.status as keyof typeof SESSION_STATUS]}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : <None>No session history yet.</None>}
           </Block>
           <Block title="Confidential clinical notes">
             {m?.notes.length ? (
@@ -152,7 +230,22 @@ function AthletePage() {
             ) : <None>No clinical notes.</None>}
           </Block>
         </div>
+        </div>
       )}
+
+      {editing && <AthleteDialog open onOpenChange={setEditing} athlete={athlete} />}
+      <AlertDialog open={confirmArchive} onOpenChange={setConfirmArchive}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Archive {athlete.full_name}?</AlertDialogTitle>
+            <AlertDialogDescription>The profile is hidden from active lists. Injuries, rehab plans, sessions, notes and wellness history are kept. You can restore it at any time.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={(e) => { e.preventDefault(); archive.mutate(true); }}>Archive</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
