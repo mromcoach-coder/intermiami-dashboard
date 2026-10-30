@@ -187,10 +187,10 @@ function EntryDialog({ dlg, athleteId, injuries, onClose, onSaved }: { dlg: NonN
     mutationFn: async () => {
       const r =
         dlg.kind === "injury"
-          ? await supabase.from("injuries").insert({ athlete_id: athleteId, category: f.category!, registered_on: f.date!, description: v("description"), responsible_staff: v("staff"), expected_return: v("expected") })
+          ? await supabase.from("injuries").insert({ athlete_id: athleteId, category: f["category"]!, registered_on: f["date"]!, description: v("description"), responsible_staff: v("staff"), expected_return: v("expected") })
           : dlg.kind === "surgery"
-            ? await supabase.from("surgeries").insert({ athlete_id: athleteId, procedure: (v("procedure") ?? ""), surgery_date: f.date!, surgeon: v("surgeon"), hospital: v("hospital"), notes: v("notes"), status: f.status!, injury_id: v("injury") })
-            : await supabase.from("medical_followups").insert({ athlete_id: athleteId, injury_id: dlg.injury_id ?? null, surgery_id: dlg.surgery_id ?? null, followup_date: f.date!, note: v("note") ?? "", next_followup: v("next") });
+            ? await supabase.from("surgeries").insert({ athlete_id: athleteId, procedure: (v("procedure") ?? ""), surgery_date: f["date"]!, surgeon: v("surgeon"), hospital: v("hospital"), notes: v("notes"), status: f["status"]!, injury_id: v("injury") })
+            : await supabase.from("medical_followups").insert({ athlete_id: athleteId, injury_id: dlg.injury_id ?? null, surgery_id: dlg.surgery_id ?? null, followup_date: f["date"]!, note: v("note") ?? "", next_followup: v("next") });
       if (r.error) throw new Error(r.error.code === "23514" ? "Please check the required fields." : r.error.message);
     },
     onSuccess: () => { onSaved(); toast.success("Saved"); onClose(); },
@@ -203,9 +203,9 @@ function EntryDialog({ dlg, athleteId, injuries, onClose, onSaved }: { dlg: NonN
       <DialogContent className="max-w-md">
         <DialogHeader><DialogTitle className="font-display">{title}</DialogTitle></DialogHeader>
         <form className="space-y-3" onSubmit={(e: FormEvent) => { e.preventDefault(); save.mutate(); }}>
-          <label className={lbl}>{dlg.kind === "followup" ? "Follow-up date" : dlg.kind === "surgery" ? "Surgery date" : "Date of injury"}<input type="date" className={field} value={f.date} onChange={set("date")} required /></label>
+          <label className={lbl}>{dlg.kind === "followup" ? "Follow-up date" : dlg.kind === "surgery" ? "Surgery date" : "Date of injury"}<input type="date" className={field} value={f["date"]} onChange={set("date")} required /></label>
           {dlg.kind === "injury" && <>
-            <label className={lbl}>Category<select className={field} value={f.category} onChange={set("category")}>{INJURY_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
+            <label className={lbl}>Category<select className={field} value={f["category"]} onChange={set("category")}>{INJURY_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
             <label className={lbl}>Description<input className={field} maxLength={500} onChange={set("description")} /></label>
             <label className={lbl}>Expected return<input type="date" className={field} onChange={set("expected")} /></label>
             <label className={lbl}>Responsible staff<input className={field} maxLength={100} onChange={set("staff")} /></label>
@@ -216,7 +216,7 @@ function EntryDialog({ dlg, athleteId, injuries, onClose, onSaved }: { dlg: NonN
               <label className={lbl}>Surgeon<input className={field} maxLength={100} onChange={set("surgeon")} /></label>
               <label className={lbl}>Hospital<input className={field} maxLength={100} onChange={set("hospital")} /></label>
             </div>
-            <label className={lbl}>Status<select className={field} value={f.status} onChange={set("status")}>{Object.entries(SURGERY_STATUS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+            <label className={lbl}>Status<select className={field} value={f["status"]} onChange={set("status")}>{Object.entries(SURGERY_STATUS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
             <label className={lbl}>Related injury<select className={field} onChange={set("injury")} defaultValue=""><option value="">None</option>{injuries.map((i) => <option key={i.id} value={i.id}>{i.category} · {fmtDate(i.registered_on)}</option>)}</select></label>
             <label className={lbl}>Notes<textarea className={`${field} h-20 py-2`} maxLength={1000} onChange={set("notes")} /></label>
           </>}
