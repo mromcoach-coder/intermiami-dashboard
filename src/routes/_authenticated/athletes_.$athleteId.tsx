@@ -105,6 +105,7 @@ function AthletePage() {
         {isStaff && (<>
           <button onClick={() => setEditing(true)} className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground"><Pencil className="h-4 w-4" /> Edit profile</button>
           <Link to="/athletes/$athleteId/medical" params={{ athleteId }} className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"><Stethoscope className="h-4 w-4" /> Injuries & surgeries</Link>
+          <Link to="/athletes/$athleteId/plans" params={{ athleteId }} className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground"><ClipboardList className="h-4 w-4" /> Rehab plans</Link>
           {athlete.archived ? (
             <button onClick={() => archive.mutate(false)} disabled={archive.isPending} className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground"><ArchiveRestore className="h-4 w-4" /> Restore</button>
           ) : (
