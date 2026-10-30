@@ -19,6 +19,7 @@ import { Route as AuthenticatedInjuryRegisterRouteImport } from './routes/_authe
 import { Route as AuthenticatedPainReviewRouteImport } from './routes/_authenticated/pain-review'
 import { Route as AuthenticatedPendingSurveysRouteImport } from './routes/_authenticated/pending-surveys'
 import { Route as AuthenticatedPilatesRecoveryRouteImport } from './routes/_authenticated/pilates-recovery'
+import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
 import { Route as AuthenticatedRehabilitationPlansRouteImport } from './routes/_authenticated/rehabilitation-plans'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
@@ -28,6 +29,9 @@ import { Route as AuthenticatedWellnessRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedWellnessAnalyticsRouteImport } from './routes/_authenticated/wellness-analytics'
 import { Route as AuthenticatedWellnessAskRouteImport } from './routes/_authenticated/wellness-ask'
 import { Route as AuthenticatedAthletesAthleteIdRouteImport } from './routes/_authenticated/athletes_.$athleteId'
+import { Route as AuthenticatedPortalPlanRouteImport } from './routes/_authenticated/portal_.plan'
+import { Route as AuthenticatedPortalProfileRouteImport } from './routes/_authenticated/portal_.profile'
+import { Route as AuthenticatedPortalSessionsRouteImport } from './routes/_authenticated/portal_.sessions'
 import { Route as AuthenticatedWellnessSurveyIdRouteImport } from './routes/_authenticated/wellness_.$surveyId'
 import { Route as AuthenticatedAthletesAthleteIdMedicalRouteImport } from './routes/_authenticated/athletes_.$athleteId_.medical'
 import { Route as AuthenticatedAthletesAthleteIdSessionsRouteImport } from './routes/_authenticated/athletes_.$athleteId_.sessions'
@@ -85,6 +89,11 @@ const AuthenticatedPilatesRecoveryRoute =
     path: '/pilates-recovery',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRehabilitationPlansRoute =
   AuthenticatedRehabilitationPlansRouteImport.update({
     id: '/rehabilitation-plans',
@@ -135,6 +144,23 @@ const AuthenticatedAthletesAthleteIdRoute =
     path: '/athletes/$athleteId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPortalPlanRoute = AuthenticatedPortalPlanRouteImport.update({
+  id: '/portal_/plan',
+  path: '/portal/plan',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPortalProfileRoute =
+  AuthenticatedPortalProfileRouteImport.update({
+    id: '/portal_/profile',
+    path: '/portal/profile',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPortalSessionsRoute =
+  AuthenticatedPortalSessionsRouteImport.update({
+    id: '/portal_/sessions',
+    path: '/portal/sessions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedWellnessSurveyIdRoute =
   AuthenticatedWellnessSurveyIdRouteImport.update({
     id: '/wellness_/$surveyId',
@@ -164,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/pain-review': typeof AuthenticatedPainReviewRoute
   '/pending-surveys': typeof AuthenticatedPendingSurveysRoute
   '/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
+  '/portal': typeof AuthenticatedPortalRoute
   '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
@@ -173,6 +200,9 @@ export interface FileRoutesByFullPath {
   '/wellness-analytics': typeof AuthenticatedWellnessAnalyticsRoute
   '/wellness-ask': typeof AuthenticatedWellnessAskRoute
   '/athletes/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
+  '/portal/plan': typeof AuthenticatedPortalPlanRoute
+  '/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/portal/sessions': typeof AuthenticatedPortalSessionsRoute
   '/wellness/$surveyId': typeof AuthenticatedWellnessSurveyIdRoute
   '/athletes/$athleteId/medical': typeof AuthenticatedAthletesAthleteIdMedicalRoute
   '/athletes/$athleteId/sessions': typeof AuthenticatedAthletesAthleteIdSessionsRoute
@@ -186,6 +216,7 @@ export interface FileRoutesByTo {
   '/pain-review': typeof AuthenticatedPainReviewRoute
   '/pending-surveys': typeof AuthenticatedPendingSurveysRoute
   '/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
+  '/portal': typeof AuthenticatedPortalRoute
   '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/settings': typeof AuthenticatedSettingsRoute
@@ -196,6 +227,9 @@ export interface FileRoutesByTo {
   '/wellness-ask': typeof AuthenticatedWellnessAskRoute
   '/': typeof AuthenticatedIndexRoute
   '/athletes/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
+  '/portal/plan': typeof AuthenticatedPortalPlanRoute
+  '/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/portal/sessions': typeof AuthenticatedPortalSessionsRoute
   '/wellness/$surveyId': typeof AuthenticatedWellnessSurveyIdRoute
   '/athletes/$athleteId/medical': typeof AuthenticatedAthletesAthleteIdMedicalRoute
   '/athletes/$athleteId/sessions': typeof AuthenticatedAthletesAthleteIdSessionsRoute
@@ -211,6 +245,7 @@ export interface FileRoutesById {
   '/_authenticated/pain-review': typeof AuthenticatedPainReviewRoute
   '/_authenticated/pending-surveys': typeof AuthenticatedPendingSurveysRoute
   '/_authenticated/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
+  '/_authenticated/portal': typeof AuthenticatedPortalRoute
   '/_authenticated/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
@@ -221,6 +256,9 @@ export interface FileRoutesById {
   '/_authenticated/wellness-ask': typeof AuthenticatedWellnessAskRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/athletes_/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
+  '/_authenticated/portal_/plan': typeof AuthenticatedPortalPlanRoute
+  '/_authenticated/portal_/profile': typeof AuthenticatedPortalProfileRoute
+  '/_authenticated/portal_/sessions': typeof AuthenticatedPortalSessionsRoute
   '/_authenticated/wellness_/$surveyId': typeof AuthenticatedWellnessSurveyIdRoute
   '/_authenticated/athletes_/$athleteId_/medical': typeof AuthenticatedAthletesAthleteIdMedicalRoute
   '/_authenticated/athletes_/$athleteId_/sessions': typeof AuthenticatedAthletesAthleteIdSessionsRoute
@@ -237,6 +275,7 @@ export interface FileRouteTypes {
     | '/pain-review'
     | '/pending-surveys'
     | '/pilates-recovery'
+    | '/portal'
     | '/rehabilitation-plans'
     | '/reports'
     | '/settings'
@@ -246,6 +285,9 @@ export interface FileRouteTypes {
     | '/wellness-analytics'
     | '/wellness-ask'
     | '/athletes/$athleteId'
+    | '/portal/plan'
+    | '/portal/profile'
+    | '/portal/sessions'
     | '/wellness/$surveyId'
     | '/athletes/$athleteId/medical'
     | '/athletes/$athleteId/sessions'
@@ -259,6 +301,7 @@ export interface FileRouteTypes {
     | '/pain-review'
     | '/pending-surveys'
     | '/pilates-recovery'
+    | '/portal'
     | '/rehabilitation-plans'
     | '/reports'
     | '/settings'
@@ -269,6 +312,9 @@ export interface FileRouteTypes {
     | '/wellness-ask'
     | '/'
     | '/athletes/$athleteId'
+    | '/portal/plan'
+    | '/portal/profile'
+    | '/portal/sessions'
     | '/wellness/$surveyId'
     | '/athletes/$athleteId/medical'
     | '/athletes/$athleteId/sessions'
@@ -283,6 +329,7 @@ export interface FileRouteTypes {
     | '/_authenticated/pain-review'
     | '/_authenticated/pending-surveys'
     | '/_authenticated/pilates-recovery'
+    | '/_authenticated/portal'
     | '/_authenticated/rehabilitation-plans'
     | '/_authenticated/reports'
     | '/_authenticated/settings'
@@ -293,6 +340,9 @@ export interface FileRouteTypes {
     | '/_authenticated/wellness-ask'
     | '/_authenticated/'
     | '/_authenticated/athletes_/$athleteId'
+    | '/_authenticated/portal_/plan'
+    | '/_authenticated/portal_/profile'
+    | '/_authenticated/portal_/sessions'
     | '/_authenticated/wellness_/$surveyId'
     | '/_authenticated/athletes_/$athleteId_/medical'
     | '/_authenticated/athletes_/$athleteId_/sessions'
@@ -375,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPilatesRecoveryRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/portal': {
+      id: '/_authenticated/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof AuthenticatedPortalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/rehabilitation-plans': {
       id: '/_authenticated/rehabilitation-plans'
       path: '/rehabilitation-plans'
@@ -438,6 +495,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAthletesAthleteIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/portal_/plan': {
+      id: '/_authenticated/portal_/plan'
+      path: '/portal/plan'
+      fullPath: '/portal/plan'
+      preLoaderRoute: typeof AuthenticatedPortalPlanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/portal_/profile': {
+      id: '/_authenticated/portal_/profile'
+      path: '/portal/profile'
+      fullPath: '/portal/profile'
+      preLoaderRoute: typeof AuthenticatedPortalProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/portal_/sessions': {
+      id: '/_authenticated/portal_/sessions'
+      path: '/portal/sessions'
+      fullPath: '/portal/sessions'
+      preLoaderRoute: typeof AuthenticatedPortalSessionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/wellness_/$surveyId': {
       id: '/_authenticated/wellness_/$surveyId'
       path: '/wellness/$surveyId'
@@ -470,6 +548,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPainReviewRoute: typeof AuthenticatedPainReviewRoute
   AuthenticatedPendingSurveysRoute: typeof AuthenticatedPendingSurveysRoute
   AuthenticatedPilatesRecoveryRoute: typeof AuthenticatedPilatesRecoveryRoute
+  AuthenticatedPortalRoute: typeof AuthenticatedPortalRoute
   AuthenticatedRehabilitationPlansRoute: typeof AuthenticatedRehabilitationPlansRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
@@ -480,6 +559,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedWellnessAskRoute: typeof AuthenticatedWellnessAskRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedAthletesAthleteIdRoute: typeof AuthenticatedAthletesAthleteIdRoute
+  AuthenticatedPortalPlanRoute: typeof AuthenticatedPortalPlanRoute
+  AuthenticatedPortalProfileRoute: typeof AuthenticatedPortalProfileRoute
+  AuthenticatedPortalSessionsRoute: typeof AuthenticatedPortalSessionsRoute
   AuthenticatedWellnessSurveyIdRoute: typeof AuthenticatedWellnessSurveyIdRoute
   AuthenticatedAthletesAthleteIdMedicalRoute: typeof AuthenticatedAthletesAthleteIdMedicalRoute
   AuthenticatedAthletesAthleteIdSessionsRoute: typeof AuthenticatedAthletesAthleteIdSessionsRoute
@@ -493,6 +575,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPainReviewRoute: AuthenticatedPainReviewRoute,
   AuthenticatedPendingSurveysRoute: AuthenticatedPendingSurveysRoute,
   AuthenticatedPilatesRecoveryRoute: AuthenticatedPilatesRecoveryRoute,
+  AuthenticatedPortalRoute: AuthenticatedPortalRoute,
   AuthenticatedRehabilitationPlansRoute: AuthenticatedRehabilitationPlansRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
@@ -503,6 +586,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedWellnessAskRoute: AuthenticatedWellnessAskRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedAthletesAthleteIdRoute: AuthenticatedAthletesAthleteIdRoute,
+  AuthenticatedPortalPlanRoute: AuthenticatedPortalPlanRoute,
+  AuthenticatedPortalProfileRoute: AuthenticatedPortalProfileRoute,
+  AuthenticatedPortalSessionsRoute: AuthenticatedPortalSessionsRoute,
   AuthenticatedWellnessSurveyIdRoute: AuthenticatedWellnessSurveyIdRoute,
   AuthenticatedAthletesAthleteIdMedicalRoute:
     AuthenticatedAthletesAthleteIdMedicalRoute,

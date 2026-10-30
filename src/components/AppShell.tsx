@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Bell, LogOut, Menu, Search, X } from "lucide-react";
+import { Bell, CalendarDays, HeartPulse, Home, LogOut, Menu, Search, SmilePlus, User, X } from "lucide-react";
+import { isPortalPath } from "@/lib/portal";
 import { NAV_ITEMS } from "@/lib/nav";
 import { Crest } from "@/components/brand/Crest";
 import { useMe } from "@/hooks/useAuth";
@@ -74,12 +75,46 @@ export function AppShell({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
 
   useEffect(() => setOpen(false), [pathname]);
+  const athleteMode = !!me && !me.isStaff;
+  useEffect(() => {
+    if (athleteMode && !isPortalPath(pathname)) navigate({ to: "/portal", replace: true });
+  }, [athleteMode, pathname, navigate]);
 
   async function signOut() {
     await qc.cancelQueries();
     qc.clear();
     await supabase.auth.signOut();
     navigate({ to: "/auth", replace: true });
+  }
+
+  if (athleteMode) {
+    const tabs = [
+      { to: "/portal", label: "Home", icon: Home },
+      { to: "/portal/plan", label: "Plan", icon: HeartPulse },
+      { to: "/portal/sessions", label: "Sessions", icon: CalendarDays },
+      { to: "/wellness", label: "Wellness", icon: SmilePlus },
+      { to: "/portal/profile", label: "Profile", icon: User },
+    ] as const;
+    return (
+      <div className="min-h-screen bg-background">
+        <header className="sticky top-0 z-20 mx-auto flex h-14 w-full max-w-[430px] items-center gap-2 border-b border-border bg-background/95 px-4 backdrop-blur">
+          <Crest className="h-8 w-8" />
+          <span className="font-display text-sm font-extrabold text-foreground">My Rehab</span>
+          <button type="button" aria-label="Sign out" onClick={signOut} className="ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent">
+            <LogOut className="h-4 w-4" />
+          </button>
+        </header>
+        <main className="mx-auto w-full max-w-[430px] px-4 py-4">{isPortalPath(pathname) ? children : null}</main>
+        <nav aria-label="Athlete navigation" className="fixed inset-x-0 bottom-0 z-30 mx-auto flex w-full max-w-[430px] border-t border-sidebar-border bg-sidebar">
+          {tabs.map((t) => (
+            <Link key={t.to} to={t.to} activeOptions={{ exact: t.to === "/portal" }} className="flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] text-sidebar-foreground/70 data-[status=active]:text-primary">
+              <t.icon className="h-5 w-5" />
+              {t.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    );
   }
 
   return (
