@@ -71,6 +71,13 @@
       "when": 1793348128486,
       "tag": "0009_rehab_plans_writes_physio_sc",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793386888697,
+      "tag": "0010_add_doctor_role",
+      "breakpoints": true
     }
   ]
 }
