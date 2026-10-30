@@ -14,6 +14,7 @@ import {
   LineChart,
   Hourglass,
   Sparkles,
+  Stethoscope,
   type LucideIcon,
 } from "lucide-react";
 
@@ -34,7 +35,8 @@ export type NavItem = {
     | "/wellness"
     | "/wellness-analytics"
     | "/pending-surveys"
-    | "/wellness-ask";
+    | "/wellness-ask"
+    | "/pain-review";
   icon: LucideIcon;
   description: string;
 };
@@ -52,6 +54,7 @@ export const NAV_ITEMS: NavItem[] = [
   { title: "Wellness Check", to: "/wellness", icon: SmilePlus, description: "Post-session wellness surveys." },
   { title: "Wellness Analytics", to: "/wellness-analytics", icon: LineChart, description: "Wellness and readiness trends." },
   { title: "Pending Surveys", to: "/pending-surveys", icon: Hourglass, description: "Survey status and completion." },
+  { title: "Pain Review", to: "/pain-review", icon: Stethoscope, description: "Physio follow-up of pain reports." },
   { title: "Ask Wellness AI", to: "/wellness-ask", icon: Sparkles, description: "AI summaries of wellness data." },
   { title: "Reports", to: "/reports", icon: BarChart3, description: "Injury and rehabilitation reports." },
   { title: "Settings", to: "/settings", icon: Settings, description: "Application preferences." },
