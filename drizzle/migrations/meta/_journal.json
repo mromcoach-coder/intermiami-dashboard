@@ -43,6 +43,13 @@
       "when": 1793341159984,
       "tag": "0005_injury_surgery_register",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793342109361,
+      "tag": "0006_athlete_physical_data",
+      "breakpoints": true
     }
   ]
 }
