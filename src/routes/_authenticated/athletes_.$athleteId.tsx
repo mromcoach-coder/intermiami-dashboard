@@ -121,10 +121,14 @@ function AthletePage() {
             ["Position or event", athlete.position ?? "—"],
             ["Status", athlete.archived ? "Archived" : (ROSTER_STATUS[athlete.roster_status as keyof typeof ROSTER_STATUS] ?? athlete.roster_status)],
             ["Number", athlete.jersey_number != null ? `#${athlete.jersey_number}` : "—"],
+            ["Date of birth", athlete.birth_date ? `${fmtDate(athlete.birth_date)} (${Math.floor((Date.now() - new Date(athlete.birth_date).getTime()) / 31557600000)})` : "—"],
+            ["Height", athlete.height_cm ? `${athlete.height_cm} cm` : "—"],
+            ["Weight", athlete.weight_kg ? `${athlete.weight_kg} kg` : "—"],
           ] as const).map(([k, v]) => (
             <div key={k}><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-medium text-foreground">{v}</dd></div>
           ))}
         </dl>
+        {athlete.physical_source && <p className="mt-3 text-xs text-muted-foreground">Birth date, height and weight from the <a href={athlete.physical_source} target="_blank" rel="noreferrer" className="underline">official club profile</a>; blank where the club doesn't publish them.</p>}
       </Block>
 
       {!isStaff ? (
