@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Archive, ArchiveRestore, Lock, Pencil, Stethoscope } from "lucide-react";
+import { ArrowLeft, Archive, ArchiveRestore, Dumbbell, Lock, Pencil, Stethoscope } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -100,8 +100,9 @@ function AthletePage() {
         </div>
       </header>
 
-      {isStaff && (
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2">
+        <Link to="/athletes/$athleteId/sessions" params={{ athleteId }} className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground"><Dumbbell className="h-4 w-4" /> Sessions</Link>
+        {isStaff && (<>
           <button onClick={() => setEditing(true)} className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground"><Pencil className="h-4 w-4" /> Edit profile</button>
           <Link to="/athletes/$athleteId/medical" params={{ athleteId }} className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground"><Stethoscope className="h-4 w-4" /> Injuries & surgeries</Link>
           {athlete.archived ? (
@@ -109,8 +110,8 @@ function AthletePage() {
           ) : (
             <button onClick={() => setConfirmArchive(true)} className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-destructive/40 bg-card px-4 text-sm font-semibold text-destructive"><Archive className="h-4 w-4" /> Archive</button>
           )}
-        </div>
-      )}
+        </>)}
+      </div>
 
       <Block title="Athlete information">
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">

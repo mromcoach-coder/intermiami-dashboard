@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { athleteHealth, type Injury, type RehabPlan } from "@/lib/data";
+import { athleteHealth, sessionSummary, type Injury, type RehabPlan, type Session } from "@/lib/data";
 
 describe("athleteHealth", () => {
   it("counts only active injuries and non-completed plans", () => {
