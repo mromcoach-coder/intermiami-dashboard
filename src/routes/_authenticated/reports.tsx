@@ -116,6 +116,19 @@ function Page() {
               </table>
             </div>
 
+            <h3 className="mt-6 font-display text-base font-bold text-foreground">Pain & discomfort reports</h3>
+            {pain.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">None reported.</p> : (
+              <ul className="mt-2 space-y-2 text-sm text-foreground">
+                {pain.map((r) => (
+                  <li key={r.surveyId} className="break-inside-avoid rounded-xl border border-border p-3">
+                    <span className="font-medium">{names.get(r.athleteId) ?? "Unknown"}</span> · {fmtDateTime(r.submittedAt)} · {SESSION_TYPES[r.sessionType as SessionType] ?? r.sessionType}
+                    <br /><span className="text-muted-foreground">{r.answers.pain_area ?? "Area not given"}{r.answers.pain_comment ? ` — ${r.answers.pain_comment}` : ""}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
             <h3 className="mt-6 font-display text-base font-bold text-foreground">Training sessions & load</h3>
             {training.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">No completed sessions in this period.</p> : (
               <div className="mt-2 overflow-x-auto">
@@ -133,19 +146,6 @@ function Page() {
               </ul>
             )}
 
-            <h3 className="mt-6 font-display text-base font-bold text-foreground">Pain & discomfort reports</h3>
-            {pain.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">None reported.</p> : (
-              <ul className="mt-2 space-y-2 text-sm text-foreground">
-                {pain.map((r) => (
-                  <li key={r.surveyId} className="break-inside-avoid rounded-xl border border-border p-3">
-                    <span className="font-medium">{names.get(r.athleteId) ?? "Unknown"}</span> · {fmtDateTime(r.submittedAt)} · {SESSION_TYPES[r.sessionType as SessionType] ?? r.sessionType}
-                    <br /><span className="text-muted-foreground">{r.answers.pain_area ?? "Area not given"}{r.answers.pain_comment ? ` — ${r.answers.pain_comment}` : ""}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </>
-        )}
         <p className="mt-6 text-[11px] text-muted-foreground">Confidential — staff only. Self-reported wellness data on a 1–5 scale; not a medical diagnosis.</p>
       </article>
     </div>
