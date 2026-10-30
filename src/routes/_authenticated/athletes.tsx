@@ -1,7 +1,6 @@
 import { Crest } from "@/components/brand/Crest";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Users } from "lucide-react";
 import { Avatar } from "@/components/AppShell";
 import { athletesQuery } from "@/lib/data";
 
