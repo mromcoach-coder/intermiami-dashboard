@@ -29,6 +29,7 @@ import { Route as AuthenticatedWellnessAnalyticsRouteImport } from './routes/_au
 import { Route as AuthenticatedWellnessAskRouteImport } from './routes/_authenticated/wellness-ask'
 import { Route as AuthenticatedAthletesAthleteIdRouteImport } from './routes/_authenticated/athletes_.$athleteId'
 import { Route as AuthenticatedWellnessSurveyIdRouteImport } from './routes/_authenticated/wellness_.$surveyId'
+import { Route as AuthenticatedAthletesAthleteIdMedicalRouteImport } from './routes/_authenticated/athletes_.$athleteId_.medical'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -139,6 +140,12 @@ const AuthenticatedWellnessSurveyIdRoute =
     path: '/wellness/$surveyId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAthletesAthleteIdMedicalRoute =
+  AuthenticatedAthletesAthleteIdMedicalRouteImport.update({
+    id: '/athletes_/$athleteId_/medical',
+    path: '/athletes/$athleteId/medical',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -160,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/wellness-ask': typeof AuthenticatedWellnessAskRoute
   '/athletes/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
   '/wellness/$surveyId': typeof AuthenticatedWellnessSurveyIdRoute
+  '/athletes/$athleteId/medical': typeof AuthenticatedAthletesAthleteIdMedicalRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
@@ -181,6 +189,7 @@ export interface FileRoutesByTo {
   '/': typeof AuthenticatedIndexRoute
   '/athletes/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
   '/wellness/$surveyId': typeof AuthenticatedWellnessSurveyIdRoute
+  '/athletes/$athleteId/medical': typeof AuthenticatedAthletesAthleteIdMedicalRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -204,6 +213,7 @@ export interface FileRoutesById {
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/athletes_/$athleteId': typeof AuthenticatedAthletesAthleteIdRoute
   '/_authenticated/wellness_/$surveyId': typeof AuthenticatedWellnessSurveyIdRoute
+  '/_authenticated/athletes_/$athleteId_/medical': typeof AuthenticatedAthletesAthleteIdMedicalRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/wellness-ask'
     | '/athletes/$athleteId'
     | '/wellness/$surveyId'
+    | '/athletes/$athleteId/medical'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/'
     | '/athletes/$athleteId'
     | '/wellness/$surveyId'
+    | '/athletes/$athleteId/medical'
   id:
     | '__root__'
     | '/_authenticated'
@@ -270,6 +282,7 @@ export interface FileRouteTypes {
     | '/_authenticated/'
     | '/_authenticated/athletes_/$athleteId'
     | '/_authenticated/wellness_/$surveyId'
+    | '/_authenticated/athletes_/$athleteId_/medical'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -419,6 +432,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWellnessSurveyIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/athletes_/$athleteId_/medical': {
+      id: '/_authenticated/athletes_/$athleteId_/medical'
+      path: '/athletes/$athleteId/medical'
+      fullPath: '/athletes/$athleteId/medical'
+      preLoaderRoute: typeof AuthenticatedAthletesAthleteIdMedicalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -441,6 +461,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedAthletesAthleteIdRoute: typeof AuthenticatedAthletesAthleteIdRoute
   AuthenticatedWellnessSurveyIdRoute: typeof AuthenticatedWellnessSurveyIdRoute
+  AuthenticatedAthletesAthleteIdMedicalRoute: typeof AuthenticatedAthletesAthleteIdMedicalRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -462,6 +483,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedAthletesAthleteIdRoute: AuthenticatedAthletesAthleteIdRoute,
   AuthenticatedWellnessSurveyIdRoute: AuthenticatedWellnessSurveyIdRoute,
+  AuthenticatedAthletesAthleteIdMedicalRoute:
+    AuthenticatedAthletesAthleteIdMedicalRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
