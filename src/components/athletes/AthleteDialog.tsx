@@ -22,6 +22,9 @@ export function AthleteDialog({
     team: athlete?.team ?? "First Team",
     position: athlete?.position ?? "",
     roster_status: athlete?.roster_status ?? "active",
+    birth_date: athlete?.birth_date ?? "",
+    height_cm: athlete?.height_cm != null ? String(athlete.height_cm) : "",
+    weight_kg: athlete?.weight_kg != null ? String(athlete.weight_kg) : "",
   }));
 
   const save = useMutation({
@@ -37,6 +40,9 @@ export function AthleteDialog({
         team: form.team.trim() || "First Team",
         position: form.position.trim() || null,
         roster_status: form.roster_status,
+        birth_date: form.birth_date || null,
+        height_cm: form.height_cm.trim() ? Math.round(Number(form.height_cm)) : null,
+        weight_kg: form.weight_kg.trim() ? Number(form.weight_kg) : null,
         updated_at: new Date().toISOString(),
       };
       const { error } = athlete
@@ -77,6 +83,11 @@ export function AthleteDialog({
             <label className={label}>Team<input className={field} value={form.team} onChange={set("team")} maxLength={50} /></label>
           </div>
           <label className={label}>Position or event<input className={field} value={form.position} onChange={set("position")} maxLength={50} /></label>
+          <div className="grid grid-cols-3 gap-3">
+            <label className={label}>Birth date<input type="date" className={field} value={form.birth_date} onChange={set("birth_date")} /></label>
+            <label className={label}>Height (cm)<input inputMode="numeric" className={field} value={form.height_cm} onChange={set("height_cm")} maxLength={3} /></label>
+            <label className={label}>Weight (kg)<input inputMode="decimal" className={field} value={form.weight_kg} onChange={set("weight_kg")} maxLength={5} /></label>
+          </div>
           {athlete && <p className="text-xs text-muted-foreground">Athlete ID {athlete.athlete_code} cannot be changed.</p>}
           <button type="submit" disabled={save.isPending} className="h-11 w-full rounded-lg bg-primary font-semibold text-primary-foreground disabled:opacity-60">
             {save.isPending ? "Saving…" : athlete ? "Save changes" : "Create athlete"}

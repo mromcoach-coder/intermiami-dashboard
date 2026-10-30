@@ -18,11 +18,14 @@ export type Database = {
         Row: {
           archived: boolean
           athlete_code: string
+          birth_date: string | null
           created_at: string
           full_name: string
+          height_cm: number | null
           id: string
           jersey_number: number | null
           photo_url: string | null
+          physical_source: string | null
           position: string | null
           roster_source: string | null
           roster_status: string
@@ -30,15 +33,19 @@ export type Database = {
           team: string
           updated_at: string
           user_id: string | null
+          weight_kg: number | null
         }
         Insert: {
           archived?: boolean
           athlete_code?: string
+          birth_date?: string | null
           created_at?: string
           full_name: string
+          height_cm?: number | null
           id?: string
           jersey_number?: number | null
           photo_url?: string | null
+          physical_source?: string | null
           position?: string | null
           roster_source?: string | null
           roster_status?: string
@@ -46,15 +53,19 @@ export type Database = {
           team?: string
           updated_at?: string
           user_id?: string | null
+          weight_kg?: number | null
         }
         Update: {
           archived?: boolean
           athlete_code?: string
+          birth_date?: string | null
           created_at?: string
           full_name?: string
+          height_cm?: number | null
           id?: string
           jersey_number?: number | null
           photo_url?: string | null
+          physical_source?: string | null
           position?: string | null
           roster_source?: string | null
           roster_status?: string
@@ -62,6 +73,7 @@ export type Database = {
           team?: string
           updated_at?: string
           user_id?: string | null
+          weight_kg?: number | null
         }
         Relationships: []
       }
