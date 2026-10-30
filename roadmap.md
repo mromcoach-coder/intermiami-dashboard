@@ -11,3 +11,4 @@
 
 - [ ] Role & account-link screen in Settings (doctor/physio/S&C manage)
 - [ ] Physio + S&C accounts (need emails from user) and real plan for Messi (need real plan details)
+- [ ] Load real club rehab plans + assign one to Messi (blocked: plans not public, need file from user)
