@@ -1,3 +1,4 @@
+import { Crest } from "@/components/brand/Crest";
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -179,9 +180,12 @@ export function Dashboard() {
         <img src={banner} alt="" width={1600} height={544} className="absolute inset-0 h-full w-full object-cover opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-r from-sidebar via-sidebar/80 to-transparent" />
         <div className="relative flex flex-col gap-3 p-5 md:flex-row md:items-end md:justify-between md:p-8">
-          <div>
+          <div className="flex items-center gap-3 md:gap-4">
+            <Crest className="h-12 w-12 md:h-16 md:w-16" />
+            <div>
             <h1 className="font-display text-2xl font-extrabold text-sidebar-foreground md:text-3xl">Welcome back, {me?.name?.split(" ")[0] ?? ""}</h1>
             <p className="mt-1 text-sm text-sidebar-foreground/80">Here's an overview of your athletes' rehabilitation and training today.</p>
+            </div>
           </div>
           <p className="flex items-center gap-2 text-sm font-medium text-sidebar-foreground">
             <CalendarDays className="h-4 w-4 text-primary" />

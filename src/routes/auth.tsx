@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { AppMark } from "@/components/brand/AppMark";
+import { Crest } from "@/components/brand/Crest";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -58,7 +58,7 @@ function AuthPage() {
     <div className="flex min-h-screen items-center justify-center bg-sidebar px-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl bg-card p-6">
         <div className="flex items-center gap-3">
-          <AppMark className="h-10 w-10" />
+          <Crest className="h-14 w-14" />
           <div>
             <p className="font-display text-base font-extrabold text-foreground">Football Rehab &amp; Performance</p>
             <p className="text-xs text-muted-foreground">{mode === "in" ? "Sign in to continue" : "Create your account"}</p>

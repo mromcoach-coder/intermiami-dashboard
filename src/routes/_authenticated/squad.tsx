@@ -1,3 +1,4 @@
+import { Crest } from "@/components/brand/Crest";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Shirt } from "lucide-react";
@@ -28,7 +29,7 @@ function SquadPage() {
   return (
     <section className="space-y-4">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary-strong"><Shirt className="h-5 w-5" /></span>
+        <Crest className="h-10 w-10 md:h-12 md:w-12" />
         <div>
           <h1 className="font-display text-xl font-bold text-foreground">First-Team Squad</h1>
           <p className="text-sm text-muted-foreground">{data.length} players · source: official club roster page</p>
