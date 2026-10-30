@@ -79,7 +79,7 @@ function Page() {
 
   return (
     <section className="space-y-4">
-      <PageHead icon={<LineIcon className="h-5 w-5" />} title="Wellness Analytics" text="Trends from submitted surveys only. Review flags are prompts for staff, not diagnoses." />
+      <PageHead crest icon={<LineIcon className="h-5 w-5" />} title="Wellness Analytics" text="Trends from submitted surveys only. Review flags are prompts for staff, not diagnoses." />
 
       <div className="flex flex-wrap items-end gap-2 rounded-2xl border border-border bg-card p-3">
         {(["7", "28", "90", "custom"] as const).map((r) => (

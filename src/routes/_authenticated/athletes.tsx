@@ -1,6 +1,6 @@
+import { Crest } from "@/components/brand/Crest";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Users } from "lucide-react";
 import { Avatar } from "@/components/AppShell";
 import { athletesQuery } from "@/lib/data";
 
@@ -23,7 +23,7 @@ function Page() {
   return (
     <section className="space-y-4">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary-strong"><Users className="h-5 w-5" /></span>
+        <Crest className="h-10 w-10 md:h-12 md:w-12" />
         <div>
           <h1 className="font-display text-xl font-bold text-foreground">Athlete Profiles</h1>
           <p className="text-sm text-muted-foreground">Roster details only. Medical records are shown to authorised staff.</p>

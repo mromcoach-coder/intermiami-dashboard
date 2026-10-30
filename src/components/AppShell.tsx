@@ -3,7 +3,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Bell, LogOut, Menu, Search, X } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/nav";
-import { AppMark } from "@/components/brand/AppMark";
+import { Crest } from "@/components/brand/Crest";
 import { useMe } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -37,7 +37,7 @@ function SidebarBody({ onClose }: { onClose?: () => void }) {
     <div className="flex h-full flex-col">
       <div className="flex h-20 items-center justify-between px-5">
         <span className="flex items-center gap-2.5 font-display text-sm font-extrabold leading-tight text-sidebar-foreground">
-          <AppMark className="h-9 w-9" />
+          <Crest className="h-10 w-10" />
           <span>Football Rehab<span className="block text-xs font-medium text-primary">&amp; Performance</span></span>
         </span>
         {onClose && (

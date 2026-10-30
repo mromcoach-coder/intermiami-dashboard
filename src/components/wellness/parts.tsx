@@ -1,3 +1,4 @@
+import { Crest } from "@/components/brand/Crest";
 import type { ReactNode } from "react";
 import type { SurveyStatus } from "@/lib/wellness";
 
@@ -41,10 +42,10 @@ export function StatusPill({ status }: { status: SurveyStatus }) {
   return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_CLS[status]}`}>{STATUS_TXT[status]}</span>;
 }
 
-export function PageHead({ icon, title, text }: { icon: ReactNode; title: string; text: string }) {
+export function PageHead({ icon, title, text, crest }: { icon: ReactNode; title: string; text: string; crest?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-primary-strong">{icon}</span>
+      {crest ? <Crest className="h-10 w-10 md:h-12 md:w-12" /> : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-primary-strong">{icon}</span>}
       <div className="min-w-0">
         <h1 className="font-display text-xl font-bold text-foreground">{title}</h1>
         <p className="text-sm text-muted-foreground">{text}</p>
