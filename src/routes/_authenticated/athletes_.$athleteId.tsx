@@ -10,7 +10,7 @@ import { Avatar } from "@/components/AppShell";
 import { NotFoundScreen, RecoveryScreen } from "@/components/RecoveryScreen";
 import { useMe } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { allAthletesQuery, fmtDate, ROSTER_STATUS, PHASES, PLAN_STATUS, SESSION_STATUS, SESSION_TYPES } from "@/lib/data";
+import { allAthletesQuery, fmtDate, ROSTER_STATUS, SURGERY_STATUS, PHASES, PLAN_STATUS, SESSION_STATUS, SESSION_TYPES } from "@/lib/data";
 
 export const Route = createFileRoute("/_authenticated/athletes_/$athleteId")({
   head: () => ({
@@ -69,14 +69,15 @@ function AthletePage() {
     queryKey: ["athlete-medical", athleteId],
     enabled: isStaff,
     queryFn: async () => {
-      const [inj, plans, rev, ses, notes] = await Promise.all([
+      const [inj, plans, rev, ses, notes, sur] = await Promise.all([
         supabase.from("injuries").select("*").eq("athlete_id", athleteId).order("registered_on", { ascending: false }),
         supabase.from("rehab_plans").select("*").eq("athlete_id", athleteId),
         supabase.from("reviews").select("*").eq("athlete_id", athleteId).order("scheduled_for"),
         supabase.from("sessions").select("*").eq("athlete_id", athleteId).order("starts_at", { ascending: false }),
         supabase.from("clinical_notes").select("*").eq("athlete_id", athleteId).order("created_at", { ascending: false }),
+        supabase.from("surgeries").select("*").eq("athlete_id", athleteId).order("surgery_date", { ascending: false }),
       ]);
-      return { injuries: inj.data ?? [], plans: plans.data ?? [], reviews: rev.data ?? [], sessions: ses.data ?? [], notes: notes.data ?? [] };
+      return { injuries: inj.data ?? [], plans: plans.data ?? [], reviews: rev.data ?? [], sessions: ses.data ?? [], notes: notes.data ?? [], surgeries: sur.data ?? [] };
     },
   });
 
@@ -159,6 +160,18 @@ function AthletePage() {
                 ))}
               </ul>
             ) : <None>No injuries registered.</None>}
+          </Block>
+          <Block title="Surgeries">
+            {m?.surgeries.length ? (
+              <ul className="divide-y divide-border">
+                {m.surgeries.map((x) => (
+                  <li key={x.id} className="py-2">
+                    <p className="font-medium text-foreground">{x.procedure} · {SURGERY_STATUS[x.status as keyof typeof SURGERY_STATUS]}</p>
+                    <p className="text-xs text-muted-foreground">{fmtDate(x.surgery_date)}{x.surgeon ? ` · ${x.surgeon}` : ""}{x.hospital ? ` · ${x.hospital}` : ""}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : <None>No surgeries registered.</None>}
           </Block>
           <Block title="Rehabilitation plans">
             {m?.plans.length ? (
