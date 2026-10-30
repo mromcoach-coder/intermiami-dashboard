@@ -5,5 +5,6 @@
 - [x] Physio pain/comment review screen with follow-up
 - [x] Publish app
 - [x] Athlete management: directory, create, edit, archive/restore, profile with clinical section
+- [x] Per-athlete session log with dates, type, duration, effort and comment
 - [ ] Notifications for pending surveys (blocked: no push/email service configured)
 - [ ] End-to-end submission test with synthetic data in an isolated test backend (not run)
