@@ -1,12 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
-export type AppRole = "coach" | "sc_coach" | "physio" | "athlete";
+export type AppRole = "coach" | "sc_coach" | "physio" | "doctor" | "athlete";
 
 export const ROLE_LABEL: Record<AppRole, string> = {
   coach: "Coach",
   sc_coach: "S&C Coach",
   physio: "Physiotherapist",
+  doctor: "Doctor",
   athlete: "Athlete",
 };
 
