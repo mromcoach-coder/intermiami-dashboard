@@ -30,11 +30,17 @@ export function SessionDialog({
     location: session?.location ?? "",
     staff_name: session?.staff_name ?? "",
     status: session?.status ?? "scheduled",
+    duration_minutes: session?.duration_minutes != null ? String(session.duration_minutes) : "",
+    rpe: session?.rpe != null ? String(session.rpe) : "",
+    comment: session?.comment ?? "",
   }));
 
   const save = useMutation({
     mutationFn: async () => {
-      const payload = { ...form, starts_at: new Date(form.starts_at).toISOString() };
+      const dur = form.duration_minutes.trim() ? Number(form.duration_minutes) : null;
+      const rpe = form.rpe ? Number(form.rpe) : null;
+      if (dur != null && (!Number.isInteger(dur) || dur < 1 || dur > 600)) throw new Error("Duration must be 1–600 minutes.");
+      const payload = { ...form, starts_at: new Date(form.starts_at).toISOString(), duration_minutes: dur, rpe, comment: form.comment.trim() || null };
       const { error } = session
         ? await supabase.from("sessions").update(payload).eq("id", session.id)
         : await supabase.from("sessions").insert(payload);
@@ -88,6 +94,21 @@ export function SessionDialog({
               <input className={field} value={form.staff_name} onChange={set("staff_name")} maxLength={80} />
             </label>
           </div>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="block text-xs font-medium text-muted-foreground">Duration (min)
+              <input className={field} inputMode="numeric" value={form.duration_minutes} onChange={set("duration_minutes")} maxLength={3} />
+            </label>
+            <label className="block text-xs font-medium text-muted-foreground">Effort (RPE 1–10)
+              <select className={field} value={form.rpe} onChange={set("rpe")}>
+                <option value="">Not recorded</option>
+                {Array.from({ length: 10 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+              </select>
+            </label>
+          </div>
+          {form.duration_minutes && form.rpe && <p className="text-xs text-muted-foreground">Session load: {Number(form.duration_minutes) * Number(form.rpe)} (minutes × RPE)</p>}
+          <label className="block text-xs font-medium text-muted-foreground">Comment
+            <textarea className={`${field} h-20 py-2`} value={form.comment} onChange={set("comment")} maxLength={1000} />
+          </label>
           {session && (
             <label className="block text-xs font-medium text-muted-foreground">Status
               <select className={field} value={form.status} onChange={set("status")}>

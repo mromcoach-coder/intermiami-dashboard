@@ -4,7 +4,7 @@ import { useState } from "react";
 import { BarChart3, Download } from "lucide-react";
 import { Crest } from "@/components/brand/Crest";
 import { useMe } from "@/hooks/useAuth";
-import { athletesQuery, SESSION_TYPES, type SessionType } from "@/lib/data";
+import { athletesQuery, sessionsQuery, SESSION_TYPES, type SessionType } from "@/lib/data";
 import { surveysQuery, responsesQuery, buildRecords, average, completionRate, inRange, fmtDateTime, MEASURE_LABEL, type MeasureKey } from "@/lib/wellness";
 import { PageHead, WEmpty, fmt } from "@/components/wellness/parts";
 
@@ -31,6 +31,7 @@ function Page() {
   const { data: surveys = [] } = useQuery(surveysQuery);
   const { data: responses = [] } = useQuery(responsesQuery);
   const { data: athletes = [] } = useQuery(athletesQuery);
+  const { data: allSessions = [] } = useQuery(sessionsQuery);
 
   if (me && !me.isStaff) return <div className="p-4 md:p-6"><WEmpty>Reports are available to coaching and medical staff only.</WEmpty></div>;
 
@@ -43,6 +44,15 @@ function Page() {
     .map((id) => ({ id, name: names.get(id) ?? "Unknown", rs: recs.filter((r) => r.athleteId === id) }))
     .sort((a, b) => a.name.localeCompare(b.name));
   const pain = recs.filter((r) => r.answers.pain);
+  const done = allSessions.filter((x) => x.status === "completed" && inRange(x.starts_at, from, now));
+  const training = [...new Set(done.map((x) => x.athlete_id))]
+    .map((id) => {
+      const l = done.filter((x) => x.athlete_id === id);
+      const rpes = l.map((x) => x.rpe).filter((v): v is number => v != null);
+      return { id, name: names.get(id) ?? "Unknown", n: l.length, mins: l.reduce((t, x) => t + (x.duration_minutes ?? 0), 0), load: l.reduce((t, x) => t + (x.session_load ?? 0), 0), rpe: rpes.length ? (rpes.reduce((a, b) => a + b, 0) / rpes.length).toFixed(1) : "—" };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const comments = done.filter((x) => x.comment);
   const d = (x: Date) => x.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   return (
@@ -105,6 +115,23 @@ function Page() {
                 </tbody>
               </table>
             </div>
+
+            <h3 className="mt-6 font-display text-base font-bold text-foreground">Training sessions & load</h3>
+            {training.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">No completed sessions in this period.</p> : (
+              <div className="mt-2 overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="text-muted-foreground"><tr><th className="py-2 pr-2">Athlete</th><th className="py-2 pr-2">Sessions</th><th className="py-2 pr-2">Minutes</th><th className="py-2 pr-2">Avg RPE</th><th className="py-2">Load (min × RPE)</th></tr></thead>
+                  <tbody className="divide-y divide-border text-foreground">
+                    {training.map((t) => <tr key={t.id}><td className="py-2 pr-2">{t.name}</td><td className="py-2 pr-2">{t.n}</td><td className="py-2 pr-2">{t.mins || "—"}</td><td className="py-2 pr-2">{t.rpe}</td><td className="py-2">{t.load || "—"}</td></tr>)}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {comments.length > 0 && (
+              <ul className="mt-2 space-y-1 text-xs text-foreground">
+                {comments.map((x) => <li key={x.id}><span className="font-semibold">{names.get(x.athlete_id) ?? "Unknown"}</span> · {d(new Date(x.starts_at))} · {SESSION_TYPES[x.session_type as SessionType]}: {x.comment}</li>)}
+              </ul>
+            )}
 
             <h3 className="mt-6 font-display text-base font-bold text-foreground">Pain & discomfort reports</h3>
             {pain.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">None reported.</p> : (

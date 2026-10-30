@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Lock, Search } from "lucide-react";
 import { Avatar } from "@/components/AppShell";
 import { useMe } from "@/hooks/useAuth";
-import { allAthletesQuery, fmtDate, followupsQuery, injuriesQuery, surgeriesQuery, SURGERY_STATUS } from "@/lib/data";
+import { allAthletesQuery, fmtDate, followupsQuery, injuriesQuery, sessionsQuery, surgeriesQuery, SURGERY_STATUS } from "@/lib/data";
 
 export const Route = createFileRoute("/_authenticated/injury-register")({
   head: () => ({
@@ -29,6 +29,12 @@ function Page() {
   const injuries = useQuery({ ...injuriesQuery, enabled: isStaff });
   const surgeries = useQuery({ ...surgeriesQuery, enabled: isStaff });
   const followups = useQuery({ ...followupsQuery, enabled: isStaff });
+  const sessions = useQuery({ ...sessionsQuery, enabled: isStaff });
+  const weekAgo = Date.now() - 7 * 86400_000;
+  const load7 = (athleteId: string) => {
+    const list = (sessions.data ?? []).filter((x) => x.athlete_id === athleteId && x.status === "completed" && new Date(x.starts_at).getTime() >= weekAgo);
+    return { count: list.length, load: list.reduce((t, x) => t + (x.session_load ?? 0), 0), last: list[list.length - 1] };
+  };
   const [q, setQ] = useState("");
   const [kind, setKind] = useState("all");
   const [state, setState] = useState("open");
@@ -88,6 +94,7 @@ function Page() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-foreground">{a?.full_name ?? "Unknown athlete"}</p>
                     <p className="truncate text-xs text-muted-foreground">{r.kind} · {r.title}</p>
+                    {(() => { const l = load7(r.athleteId); return <p className="text-xs text-muted-foreground">Last 7 days: {l.count} session{l.count === 1 ? "" : "s"}{l.load ? ` · load ${l.load}` : ""}{l.last?.comment ? ` · "${l.last.comment}"` : ""}</p>; })()}
                     <p className="text-xs text-muted-foreground">{fmtDate(r.date)} · {r.followups} follow-up{r.followups === 1 ? "" : "s"}{r.nextFollowup ? ` · next ${fmtDate(r.nextFollowup)}` : ""}</p>
                   </div>
                   <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${r.open ? "bg-primary/20 text-foreground" : "bg-muted text-muted-foreground"}`}>{r.status}</span>
