@@ -16,6 +16,7 @@ import { Route as AuthenticatedAthletesRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedHydrotherapyRouteImport } from './routes/_authenticated/hydrotherapy'
 import { Route as AuthenticatedInjuryRegisterRouteImport } from './routes/_authenticated/injury-register'
+import { Route as AuthenticatedPainReviewRouteImport } from './routes/_authenticated/pain-review'
 import { Route as AuthenticatedPendingSurveysRouteImport } from './routes/_authenticated/pending-surveys'
 import { Route as AuthenticatedPilatesRecoveryRouteImport } from './routes/_authenticated/pilates-recovery'
 import { Route as AuthenticatedRehabilitationPlansRouteImport } from './routes/_authenticated/rehabilitation-plans'
@@ -65,6 +66,11 @@ const AuthenticatedInjuryRegisterRoute =
     path: '/injury-register',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPainReviewRoute = AuthenticatedPainReviewRouteImport.update({
+  id: '/pain-review',
+  path: '/pain-review',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPendingSurveysRoute =
   AuthenticatedPendingSurveysRouteImport.update({
     id: '/pending-surveys',
@@ -141,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/calendar': typeof AuthenticatedCalendarRoute
   '/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
   '/injury-register': typeof AuthenticatedInjuryRegisterRoute
+  '/pain-review': typeof AuthenticatedPainReviewRoute
   '/pending-surveys': typeof AuthenticatedPendingSurveysRoute
   '/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
   '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
@@ -160,6 +167,7 @@ export interface FileRoutesByTo {
   '/calendar': typeof AuthenticatedCalendarRoute
   '/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
   '/injury-register': typeof AuthenticatedInjuryRegisterRoute
+  '/pain-review': typeof AuthenticatedPainReviewRoute
   '/pending-surveys': typeof AuthenticatedPendingSurveysRoute
   '/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
   '/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
@@ -182,6 +190,7 @@ export interface FileRoutesById {
   '/_authenticated/calendar': typeof AuthenticatedCalendarRoute
   '/_authenticated/hydrotherapy': typeof AuthenticatedHydrotherapyRoute
   '/_authenticated/injury-register': typeof AuthenticatedInjuryRegisterRoute
+  '/_authenticated/pain-review': typeof AuthenticatedPainReviewRoute
   '/_authenticated/pending-surveys': typeof AuthenticatedPendingSurveysRoute
   '/_authenticated/pilates-recovery': typeof AuthenticatedPilatesRecoveryRoute
   '/_authenticated/rehabilitation-plans': typeof AuthenticatedRehabilitationPlansRoute
@@ -205,6 +214,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/hydrotherapy'
     | '/injury-register'
+    | '/pain-review'
     | '/pending-surveys'
     | '/pilates-recovery'
     | '/rehabilitation-plans'
@@ -224,6 +234,7 @@ export interface FileRouteTypes {
     | '/calendar'
     | '/hydrotherapy'
     | '/injury-register'
+    | '/pain-review'
     | '/pending-surveys'
     | '/pilates-recovery'
     | '/rehabilitation-plans'
@@ -245,6 +256,7 @@ export interface FileRouteTypes {
     | '/_authenticated/calendar'
     | '/_authenticated/hydrotherapy'
     | '/_authenticated/injury-register'
+    | '/_authenticated/pain-review'
     | '/_authenticated/pending-surveys'
     | '/_authenticated/pilates-recovery'
     | '/_authenticated/rehabilitation-plans'
@@ -314,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/injury-register'
       fullPath: '/injury-register'
       preLoaderRoute: typeof AuthenticatedInjuryRegisterRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pain-review': {
+      id: '/_authenticated/pain-review'
+      path: '/pain-review'
+      fullPath: '/pain-review'
+      preLoaderRoute: typeof AuthenticatedPainReviewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/pending-surveys': {
@@ -408,6 +427,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
   AuthenticatedHydrotherapyRoute: typeof AuthenticatedHydrotherapyRoute
   AuthenticatedInjuryRegisterRoute: typeof AuthenticatedInjuryRegisterRoute
+  AuthenticatedPainReviewRoute: typeof AuthenticatedPainReviewRoute
   AuthenticatedPendingSurveysRoute: typeof AuthenticatedPendingSurveysRoute
   AuthenticatedPilatesRecoveryRoute: typeof AuthenticatedPilatesRecoveryRoute
   AuthenticatedRehabilitationPlansRoute: typeof AuthenticatedRehabilitationPlansRoute
@@ -428,6 +448,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
   AuthenticatedHydrotherapyRoute: AuthenticatedHydrotherapyRoute,
   AuthenticatedInjuryRegisterRoute: AuthenticatedInjuryRegisterRoute,
+  AuthenticatedPainReviewRoute: AuthenticatedPainReviewRoute,
   AuthenticatedPendingSurveysRoute: AuthenticatedPendingSurveysRoute,
   AuthenticatedPilatesRecoveryRoute: AuthenticatedPilatesRecoveryRoute,
   AuthenticatedRehabilitationPlansRoute: AuthenticatedRehabilitationPlansRoute,
