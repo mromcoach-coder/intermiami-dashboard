@@ -1,0 +1,12 @@
+DROP POLICY IF EXISTS "Staff write plans" ON public.rehab_plans;
+DROP POLICY IF EXISTS "Staff update plans" ON public.rehab_plans;
+DROP POLICY IF EXISTS "Staff delete plans" ON public.rehab_plans;
+CREATE POLICY "Plan staff insert plans" ON public.rehab_plans FOR INSERT TO authenticated WITH CHECK (public.is_wellness_staff(auth.uid()));
+CREATE POLICY "Plan staff update plans" ON public.rehab_plans FOR UPDATE TO authenticated USING (public.is_wellness_staff(auth.uid())) WITH CHECK (public.is_wellness_staff(auth.uid()));
+CREATE POLICY "Plan staff delete plans" ON public.rehab_plans FOR DELETE TO authenticated USING (public.is_wellness_staff(auth.uid()));
+DROP POLICY IF EXISTS "Staff insert exercises" ON public.rehab_exercises;
+DROP POLICY IF EXISTS "Staff update exercises" ON public.rehab_exercises;
+DROP POLICY IF EXISTS "Staff delete exercises" ON public.rehab_exercises;
+CREATE POLICY "Plan staff insert exercises" ON public.rehab_exercises FOR INSERT TO authenticated WITH CHECK (public.is_wellness_staff(auth.uid()));
+CREATE POLICY "Plan staff update exercises" ON public.rehab_exercises FOR UPDATE TO authenticated USING (public.is_wellness_staff(auth.uid())) WITH CHECK (public.is_wellness_staff(auth.uid()));
+CREATE POLICY "Plan staff delete exercises" ON public.rehab_exercises FOR DELETE TO authenticated USING (public.is_wellness_staff(auth.uid()));
