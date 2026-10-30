@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Archive, ArchiveRestore, Dumbbell, Lock, Pencil, Stethoscope } from "lucide-react";
+import { ArrowLeft, Archive, ClipboardList, ArchiveRestore, Dumbbell, Lock, Pencil, Stethoscope } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
