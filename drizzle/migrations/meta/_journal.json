@@ -85,6 +85,13 @@
       "when": 1793386917962,
       "tag": "0011_role_admin_and_account_linking",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793386940984,
+      "tag": "0012_role_manager_bootstrap",
+      "breakpoints": true
     }
   ]
 }
