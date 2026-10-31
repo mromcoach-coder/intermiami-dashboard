@@ -48,7 +48,7 @@ function Plan({ a }: { a: Athlete }) {
               <li key={e.id} className="rounded-xl border border-border p-3">
                 <p className="font-semibold text-foreground">{i + 1}. {e.name}</p>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                  {e.sets != null && <Chip>{e.sets} sets</Chip>}
+                  {e.sets != null && <Chip>{e.sets} {e.sets === 1 ? "set" : "sets"}</Chip>}
                   {e.reps != null && <Chip>{e.reps} reps</Chip>}
                   {e.duration_minutes != null && <Chip>{e.duration_minutes} min</Chip>}
                 </div>
