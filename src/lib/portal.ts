@@ -16,11 +16,12 @@ export const myAthleteQuery = queryOptions({
   },
 });
 
+/** Athletes only see plans a physio has approved (RLS also enforces this). */
 export const myPlansQuery = (athleteId: string) =>
   queryOptions({
     queryKey: ["portal", "plans", athleteId],
     queryFn: async () => {
-      const { data, error } = await supabase.from("rehab_plans").select("*").eq("athlete_id", athleteId).order("created_at", { ascending: false });
+      const { data, error } = await supabase.from("rehab_plans").select("*").eq("athlete_id", athleteId).not("approved_at", "is", null).order("created_at", { ascending: false });
       if (error) throw new Error(error.message);
       return data ?? [];
     },
