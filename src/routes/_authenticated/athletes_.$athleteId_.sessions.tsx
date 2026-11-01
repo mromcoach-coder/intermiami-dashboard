@@ -1,12 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Lock } from "lucide-react";
-import type { ReactNode } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft, Lock, Plus } from "lucide-react";
+import { useState, type FormEvent, type ReactNode } from "react";
+import { toast } from "sonner";
 import { Avatar } from "@/components/AppShell";
 import { NotFoundScreen, RecoveryScreen } from "@/components/RecoveryScreen";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useMe } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
 import { allAthletesQuery, fmtDateTime, sessionSummary, SESSION_STATUS, SESSION_TYPES, type Session } from "@/lib/data";
+
+const field = "mt-1 h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring";
+const area = "mt-1 w-full rounded-lg border border-input bg-card p-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring";
+const lbl = "block text-xs font-medium text-muted-foreground";
+const btn = "inline-flex h-11 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-60";
 
 export const Route = createFileRoute("/_authenticated/athletes_/$athleteId_/sessions")({
   head: () => ({
@@ -40,6 +48,9 @@ function Page() {
   // Database rules already limit session rows to staff and to each athlete's own record;
   // this only decides whether to say "no sessions" or "not available to your account".
   const canView = !!me?.isStaff || (!!athlete && athlete.user_id === me?.id);
+  const canLog = !!me?.roles.includes("physio");
+  const [open, setOpen] = useState(false);
+  const qc = useQueryClient();
 
   const log = useQuery({
     queryKey: ["athlete-sessions", athleteId],
@@ -55,8 +66,42 @@ function Page() {
     },
   });
 
+  const save = useMutation({
+    mutationFn: async (row: Tables<"sessions">["Insert"]) => {
+      const { error } = await supabase.from("sessions").insert(row);
+      if (error) throw new Error(error.message);
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["athlete-sessions", athleteId] });
+      qc.invalidateQueries({ queryKey: ["sessions"] });
+      setOpen(false);
+      toast.success("Session registered");
+    },
+    onError: (e) => toast.error(e.message),
+  });
+
   if (isLoading) return <p className="text-sm text-muted-foreground">Loading…</p>;
   if (!athlete) return <p className="text-sm text-muted-foreground">Athlete not found or not available to your account.</p>;
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const date = String(f.get("date"));
+    const time = String(f.get("time") || "09:00");
+    const duration = Number(f.get("duration_minutes"));
+    const rpeRaw = String(f.get("rpe") ?? "").trim();
+    save.mutate({
+      athlete_id: athleteId,
+      session_type: String(f.get("session_type")),
+      starts_at: new Date(`${date}T${time}`).toISOString(),
+      duration_minutes: duration,
+      rpe: rpeRaw ? Number(rpeRaw) : null,
+      session_load: rpeRaw ? duration * Number(rpeRaw) : null,
+      comment: String(f.get("comment") ?? "").trim() || null,
+      staff_name: me?.name ?? null,
+      status: "completed",
+    });
+  }
 
   return (
     <div className="space-y-4">
@@ -66,10 +111,15 @@ function Page() {
 
       <header className="flex items-center gap-4">
         <Avatar name={athlete.full_name} photoUrl={athlete.photo_url} className="h-16 w-16 text-lg" />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="font-display text-xl font-bold text-foreground">Training sessions</h1>
           <p className="truncate text-sm text-muted-foreground">{athlete.full_name} · {athlete.athlete_code}</p>
         </div>
+        {canLog && (
+          <button className={btn} onClick={() => setOpen(true)}>
+            <Plus className="h-4 w-4" /> Register session
+          </button>
+        )}
       </header>
 
       {!canView ? (
@@ -83,6 +133,30 @@ function Page() {
       ) : (
         <SessionLog sessions={log.data ?? []} />
       )}
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
+          <DialogHeader><DialogTitle>Register rehab session · {athlete.full_name}</DialogTitle></DialogHeader>
+          <form className="space-y-3" onSubmit={submit}>
+            <div className="grid grid-cols-2 gap-3">
+              <label className={lbl}>Date<input type="date" name="date" className={field} required defaultValue={new Date().toISOString().slice(0, 10)} /></label>
+              <label className={lbl}>Time<input type="time" name="time" className={field} defaultValue="09:00" /></label>
+            </div>
+            <label className={lbl}>Type
+              <select name="session_type" className={field} defaultValue="physiotherapy">
+                <option value="physiotherapy">Physiotherapy</option>
+                <option value="rehab_training">Rehabilitation training</option>
+              </select>
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <label className={lbl}>Duration (minutes)<input type="number" name="duration_minutes" min={1} max={300} className={field} required /></label>
+              <label className={lbl}>Effort RPE 1–10 (optional)<input type="number" name="rpe" min={1} max={10} className={field} /></label>
+            </div>
+            <label className={lbl}>Observations<textarea name="comment" rows={4} maxLength={2000} className={area} placeholder="How the player responded, pain, progress…" /></label>
+            <button className={btn} disabled={save.isPending}>Save session</button>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -98,7 +172,7 @@ function SessionLog({ sessions }: { sessions: Session[] }) {
   if (sessions.length === 0) {
     return (
       <p className="rounded-2xl border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
-        No sessions recorded for this athlete yet. Staff book them from the dashboard.
+        No sessions recorded for this athlete yet. Physiotherapists can register rehab sessions here; staff can also book them from the dashboard.
       </p>
     );
   }
