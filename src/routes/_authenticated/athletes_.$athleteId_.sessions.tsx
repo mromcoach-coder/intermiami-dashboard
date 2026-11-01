@@ -132,6 +132,30 @@ function Page() {
       ) : (
         <SessionLog sessions={log.data ?? []} />
       )}
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
+          <DialogHeader><DialogTitle>Register rehab session · {athlete.full_name}</DialogTitle></DialogHeader>
+          <form className="space-y-3" onSubmit={submit}>
+            <div className="grid grid-cols-2 gap-3">
+              <label className={lbl}>Date<input type="date" name="date" className={field} required defaultValue={new Date().toISOString().slice(0, 10)} /></label>
+              <label className={lbl}>Time<input type="time" name="time" className={field} defaultValue="09:00" /></label>
+            </div>
+            <label className={lbl}>Type
+              <select name="session_type" className={field} defaultValue="physiotherapy">
+                <option value="physiotherapy">Physiotherapy</option>
+                <option value="rehab_training">Rehabilitation training</option>
+              </select>
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <label className={lbl}>Duration (minutes)<input type="number" name="duration_minutes" min={1} max={300} className={field} required /></label>
+              <label className={lbl}>Effort RPE 1–10 (optional)<input type="number" name="rpe" min={1} max={10} className={field} /></label>
+            </div>
+            <label className={lbl}>Observations<textarea name="comment" rows={4} maxLength={2000} className={area} placeholder="How the player responded, pain, progress…" /></label>
+            <button className={btn} disabled={save.isPending}>Save session</button>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
