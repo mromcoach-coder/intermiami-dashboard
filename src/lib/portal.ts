@@ -16,11 +16,12 @@ export const myAthleteQuery = queryOptions({
   },
 });
 
+/** Athletes only see plans a physio has approved (RLS also enforces this). */
 export const myPlansQuery = (athleteId: string) =>
   queryOptions({
     queryKey: ["portal", "plans", athleteId],
     queryFn: async () => {
-      const { data, error } = await supabase.from("rehab_plans").select("*").eq("athlete_id", athleteId).order("created_at", { ascending: false });
+      const { data, error } = await supabase.from("rehab_plans").select("*").eq("athlete_id", athleteId).not("approved_at", "is", null).order("created_at", { ascending: false });
       if (error) throw new Error(error.message);
       return data ?? [];
     },
@@ -56,9 +57,9 @@ export const myInjuriesQuery = queryOptions({
   },
 });
 
-/** Active plan = most recent plan that is not completed. */
-export function activePlan<T extends { status: string }>(plans: T[]) {
-  return plans.find((p) => p.status !== "completed") ?? null;
+/** Active plan = most recent approved plan that is not completed. */
+export function activePlan<T extends { status: string; approved_at?: string | null }>(plans: T[]) {
+  return plans.find((p) => p.status !== "completed" && p.approved_at != null) ?? null;
 }
 
 export function splitSessions<T extends { starts_at: string; status: string }>(sessions: T[], now = new Date()) {

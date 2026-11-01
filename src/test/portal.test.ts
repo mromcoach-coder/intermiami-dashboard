@@ -10,8 +10,12 @@ describe("athlete portal", () => {
     expect(isPortalPath("/athletes")).toBe(false);
   });
   it("active plan skips completed plans", () => {
-    expect(activePlan([{ status: "completed" }, { status: "on_track" }])).toEqual({ status: "on_track" });
-    expect(activePlan([{ status: "completed" }])).toBeNull();
+    expect(activePlan([{ status: "completed", approved_at: "2026-01-01" }, { status: "on_track", approved_at: "2026-01-01" }])).toEqual({ status: "on_track", approved_at: "2026-01-01" });
+    expect(activePlan([{ status: "completed", approved_at: "2026-01-01" }])).toBeNull();
+  });
+  it("active plan skips plans a physio has not approved yet", () => {
+    expect(activePlan([{ status: "on_track", approved_at: null }])).toBeNull();
+    expect(activePlan([{ status: "on_track", approved_at: null }, { status: "on_track", approved_at: "2026-01-01" }])).toEqual({ status: "on_track", approved_at: "2026-01-01" });
   });
   it("attendance counts completed vs missed only", () => {
     const now = new Date("2026-10-30T12:00:00Z");

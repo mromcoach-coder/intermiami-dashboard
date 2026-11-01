@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Lock, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Lock, Pencil, Plus, Trash2, Undo2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Avatar } from "@/components/AppShell";
@@ -42,6 +42,7 @@ function Page() {
   const { data: me } = useMe();
   const isStaff = !!me?.isStaff;
   const canEdit = !!me?.roles.some((r) => r === "physio" || r === "sc_coach");
+  const canApprove = !!me?.roles.includes("physio");
   const { data: athletes = [], isLoading } = useQuery(allAthletesQuery);
   const athlete = athletes.find((a) => a.id === athleteId);
   const [dlg, setDlg] = useState<Dlg>(null);
@@ -146,9 +147,29 @@ function Page() {
                       {p.next_review ? ` · Review ${fmtDate(p.next_review)}` : ""}
                       {inj ? ` · ${inj.category} (${fmtDate(inj.registered_on)})` : ""}
                     </p>
+                    {p.approved_at ? (
+                      <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                        <CheckCircle2 className="h-3.5 w-3.5" /> Approved · visible in the athlete's portal
+                      </p>
+                    ) : (
+                      <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
+                        Pending approval · hidden from the athlete
+                      </p>
+                    )}
                   </div>
                   {canEdit && <button className={ghost} onClick={() => setDlg({ kind: "plan", plan: p })}><Pencil className="h-4 w-4" /> Edit</button>}
                 </div>
+                {canApprove && (
+                  p.approved_at ? (
+                    <button className={ghost} disabled={save.isPending} onClick={() => confirm("Withdraw approval? The plan will disappear from the athlete's portal.") && save.mutate(() => supabase.from("rehab_plans").update({ approved_at: null, approved_by: null }).eq("id", p.id))}>
+                      <Undo2 className="h-4 w-4" /> Withdraw approval
+                    </button>
+                  ) : (
+                    <button className={btn} disabled={save.isPending} onClick={() => save.mutate(async () => { const { data: u } = await supabase.auth.getUser(); return supabase.from("rehab_plans").update({ approved_at: new Date().toISOString(), approved_by: u.user?.id ?? null }).eq("id", p.id); })}>
+                      <CheckCircle2 className="h-4 w-4" /> Approve plan
+                    </button>
+                  )
+                )}
                 {p.athlete_instructions && <p className="whitespace-pre-wrap rounded-xl bg-muted p-3 text-sm text-foreground">{p.athlete_instructions}</p>}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
