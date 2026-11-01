@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Lock, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Lock, Pencil, Plus, Trash2, Undo2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Avatar } from "@/components/AppShell";
@@ -42,6 +42,7 @@ function Page() {
   const { data: me } = useMe();
   const isStaff = !!me?.isStaff;
   const canEdit = !!me?.roles.some((r) => r === "physio" || r === "sc_coach");
+  const canApprove = !!me?.roles.includes("physio");
   const { data: athletes = [], isLoading } = useQuery(allAthletesQuery);
   const athlete = athletes.find((a) => a.id === athleteId);
   const [dlg, setDlg] = useState<Dlg>(null);
