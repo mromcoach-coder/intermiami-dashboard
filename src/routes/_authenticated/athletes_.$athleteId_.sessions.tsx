@@ -171,7 +171,7 @@ function SessionLog({ sessions }: { sessions: Session[] }) {
   if (sessions.length === 0) {
     return (
       <p className="rounded-2xl border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
-        No sessions recorded for this athlete yet. Staff book them from the dashboard.
+        No sessions recorded for this athlete yet. Physiotherapists can register rehab sessions here; staff can also book them from the dashboard.
       </p>
     );
   }
