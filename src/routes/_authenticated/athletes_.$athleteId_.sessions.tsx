@@ -8,6 +8,7 @@ import { NotFoundScreen, RecoveryScreen } from "@/components/RecoveryScreen";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useMe } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
 import { allAthletesQuery, fmtDateTime, sessionSummary, SESSION_STATUS, SESSION_TYPES, type Session } from "@/lib/data";
 
 const field = "mt-1 h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring";
@@ -66,7 +67,7 @@ function Page() {
   });
 
   const save = useMutation({
-    mutationFn: async (row: Record<string, unknown>) => {
+    mutationFn: async (row: Tables<"sessions">["Insert"]) => {
       const { error } = await supabase.from("sessions").insert(row);
       if (error) throw new Error(error.message);
     },
