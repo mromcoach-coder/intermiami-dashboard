@@ -1,12 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Lock } from "lucide-react";
-import type { ReactNode } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft, Lock, Plus } from "lucide-react";
+import { useState, type FormEvent, type ReactNode } from "react";
+import { toast } from "sonner";
 import { Avatar } from "@/components/AppShell";
 import { NotFoundScreen, RecoveryScreen } from "@/components/RecoveryScreen";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useMe } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { allAthletesQuery, fmtDateTime, sessionSummary, SESSION_STATUS, SESSION_TYPES, type Session } from "@/lib/data";
+
+const field = "mt-1 h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring";
+const area = "mt-1 w-full rounded-lg border border-input bg-card p-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring";
+const lbl = "block text-xs font-medium text-muted-foreground";
+const btn = "inline-flex h-11 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-60";
 
 export const Route = createFileRoute("/_authenticated/athletes_/$athleteId_/sessions")({
   head: () => ({
