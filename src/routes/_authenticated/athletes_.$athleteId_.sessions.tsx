@@ -65,8 +65,42 @@ function Page() {
     },
   });
 
+  const save = useMutation({
+    mutationFn: async (row: Record<string, unknown>) => {
+      const { error } = await supabase.from("sessions").insert(row);
+      if (error) throw new Error(error.message);
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["athlete-sessions", athleteId] });
+      qc.invalidateQueries({ queryKey: ["sessions"] });
+      setOpen(false);
+      toast.success("Session registered");
+    },
+    onError: (e) => toast.error(e.message),
+  });
+
   if (isLoading) return <p className="text-sm text-muted-foreground">Loading…</p>;
   if (!athlete) return <p className="text-sm text-muted-foreground">Athlete not found or not available to your account.</p>;
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const date = String(f.get("date"));
+    const time = String(f.get("time") || "09:00");
+    const duration = Number(f.get("duration_minutes"));
+    const rpeRaw = String(f.get("rpe") ?? "").trim();
+    save.mutate({
+      athlete_id: athleteId,
+      session_type: String(f.get("session_type")),
+      starts_at: new Date(`${date}T${time}`).toISOString(),
+      duration_minutes: duration,
+      rpe: rpeRaw ? Number(rpeRaw) : null,
+      session_load: rpeRaw ? duration * Number(rpeRaw) : null,
+      comment: String(f.get("comment") ?? "").trim() || null,
+      staff_name: me?.name ?? null,
+      status: "completed",
+    });
+  }
 
   return (
     <div className="space-y-4">
@@ -76,10 +110,15 @@ function Page() {
 
       <header className="flex items-center gap-4">
         <Avatar name={athlete.full_name} photoUrl={athlete.photo_url} className="h-16 w-16 text-lg" />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="font-display text-xl font-bold text-foreground">Training sessions</h1>
           <p className="truncate text-sm text-muted-foreground">{athlete.full_name} · {athlete.athlete_code}</p>
         </div>
+        {canLog && (
+          <button className={btn} onClick={() => setOpen(true)}>
+            <Plus className="h-4 w-4" /> Register session
+          </button>
+        )}
       </header>
 
       {!canView ? (
