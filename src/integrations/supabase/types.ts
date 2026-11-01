@@ -287,6 +287,8 @@ export type Database = {
       }
       rehab_plans: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           athlete_id: string
           athlete_instructions: string | null
           created_at: string
@@ -299,6 +301,8 @@ export type Database = {
           status: string
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           athlete_id: string
           athlete_instructions?: string | null
           created_at?: string
@@ -311,6 +315,8 @@ export type Database = {
           status?: string
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           athlete_id?: string
           athlete_instructions?: string | null
           created_at?: string
