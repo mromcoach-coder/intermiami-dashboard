@@ -57,9 +57,9 @@ export const myInjuriesQuery = queryOptions({
   },
 });
 
-/** Active plan = most recent plan that is not completed. */
-export function activePlan<T extends { status: string }>(plans: T[]) {
-  return plans.find((p) => p.status !== "completed") ?? null;
+/** Active plan = most recent approved plan that is not completed. */
+export function activePlan<T extends { status: string; approved_at?: string | null }>(plans: T[]) {
+  return plans.find((p) => p.status !== "completed" && p.approved_at != null) ?? null;
 }
 
 export function splitSessions<T extends { starts_at: string; status: string }>(sessions: T[], now = new Date()) {
