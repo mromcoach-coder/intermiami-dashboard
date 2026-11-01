@@ -47,6 +47,9 @@ function Page() {
   // Database rules already limit session rows to staff and to each athlete's own record;
   // this only decides whether to say "no sessions" or "not available to your account".
   const canView = !!me?.isStaff || (!!athlete && athlete.user_id === me?.id);
+  const canLog = !!me?.roles.includes("physio");
+  const [open, setOpen] = useState(false);
+  const qc = useQueryClient();
 
   const log = useQuery({
     queryKey: ["athlete-sessions", athleteId],
