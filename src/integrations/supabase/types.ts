@@ -390,14 +390,24 @@ export type Database = {
           created_at: string
           created_by: string | null
           duration_minutes: number | null
+          fatigue: number | null
+          gps_distance_m: number | null
+          gps_hsr_m: number | null
           id: string
           location: string | null
+          objective: string | null
+          pain_post: number | null
+          pain_pre: number | null
+          phase: string | null
           rpe: number | null
           session_load: number | null
           session_type: string
+          sleep_quality: number | null
+          soreness: number | null
           staff_name: string | null
           starts_at: string
           status: string
+          stress: number | null
         }
         Insert: {
           athlete_id: string
@@ -405,14 +415,24 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           duration_minutes?: number | null
+          fatigue?: number | null
+          gps_distance_m?: number | null
+          gps_hsr_m?: number | null
           id?: string
           location?: string | null
+          objective?: string | null
+          pain_post?: number | null
+          pain_pre?: number | null
+          phase?: string | null
           rpe?: number | null
           session_load?: number | null
           session_type: string
+          sleep_quality?: number | null
+          soreness?: number | null
           staff_name?: string | null
           starts_at: string
           status?: string
+          stress?: number | null
         }
         Update: {
           athlete_id?: string
@@ -420,14 +440,24 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           duration_minutes?: number | null
+          fatigue?: number | null
+          gps_distance_m?: number | null
+          gps_hsr_m?: number | null
           id?: string
           location?: string | null
+          objective?: string | null
+          pain_post?: number | null
+          pain_pre?: number | null
+          phase?: string | null
           rpe?: number | null
           session_load?: number | null
           session_type?: string
+          sleep_quality?: number | null
+          soreness?: number | null
           staff_name?: string | null
           starts_at?: string
           status?: string
+          stress?: number | null
         }
         Relationships: [
           {

@@ -90,6 +90,8 @@ function Page() {
     const time = String(f.get("time") || "09:00");
     const duration = Number(f.get("duration_minutes"));
     const rpeRaw = String(f.get("rpe") ?? "").trim();
+    const txt = (k: string) => String(f.get(k) ?? "").trim() || null;
+    const num = (k: string) => { const v = txt(k); return v == null ? null : Number(v); };
     save.mutate({
       athlete_id: athleteId,
       session_type: String(f.get("session_type")),
@@ -98,6 +100,16 @@ function Page() {
       rpe: rpeRaw ? Number(rpeRaw) : null,
       session_load: rpeRaw ? duration * Number(rpeRaw) : null,
       comment: String(f.get("comment") ?? "").trim() || null,
+      phase: txt("phase"),
+      objective: txt("objective"),
+      pain_pre: num("pain_pre"),
+      pain_post: num("pain_post"),
+      sleep_quality: num("sleep_quality"),
+      fatigue: num("fatigue"),
+      soreness: num("soreness"),
+      stress: num("stress"),
+      gps_distance_m: num("gps_distance_m"),
+      gps_hsr_m: num("gps_hsr_m"),
       staff_name: me?.name ?? null,
       status: "completed",
     });
@@ -151,6 +163,18 @@ function Page() {
             <div className="grid grid-cols-2 gap-3">
               <label className={lbl}>Duration (minutes)<input type="number" name="duration_minutes" min={1} max={300} className={field} required /></label>
               <label className={lbl}>Effort RPE 1–10 (optional)<input type="number" name="rpe" min={1} max={10} className={field} /></label>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <label className={lbl}>Phase<input name="phase" maxLength={100} className={field} placeholder="e.g. Phase I" /></label>
+              <label className={lbl}>Objective<input name="objective" maxLength={200} className={field} /></label>
+              <label className={lbl}>Pain before 0–10<input type="number" name="pain_pre" min={0} max={10} className={field} /></label>
+              <label className={lbl}>Pain after 0–10<input type="number" name="pain_post" min={0} max={10} className={field} /></label>
+              <label className={lbl}>Sleep quality 1–5<input type="number" name="sleep_quality" min={1} max={5} className={field} /></label>
+              <label className={lbl}>Fatigue 0–10<input type="number" name="fatigue" min={0} max={10} className={field} /></label>
+              <label className={lbl}>Soreness 0–10<input type="number" name="soreness" min={0} max={10} className={field} /></label>
+              <label className={lbl}>Stress 0–10<input type="number" name="stress" min={0} max={10} className={field} /></label>
+              <label className={lbl}>GPS distance (m)<input type="number" name="gps_distance_m" min={0} className={field} /></label>
+              <label className={lbl}>GPS HSR (m)<input type="number" name="gps_hsr_m" min={0} className={field} /></label>
             </div>
             <label className={lbl}>Observations<textarea name="comment" rows={4} maxLength={2000} className={area} placeholder="How the player responded, pain, progress…" /></label>
             <button className={btn} disabled={save.isPending}>Save session</button>
@@ -237,6 +261,20 @@ function Row({ s }: { s: Session }) {
         Duration {s.duration_minutes != null ? `${s.duration_minutes} min` : "not recorded"} · Effort{" "}
         {s.rpe != null ? `RPE ${s.rpe}` : "not recorded"} · Load {s.session_load != null ? s.session_load : "—"}
       </p>
+      {(() => {
+        const parts = [
+          s.phase && `Phase ${s.phase}`,
+          s.objective && `Objective: ${s.objective}`,
+          (s.pain_pre != null || s.pain_post != null) && `Pain pre ${s.pain_pre ?? "—"} / post ${s.pain_post ?? "—"}`,
+          s.sleep_quality != null && `Sleep ${s.sleep_quality}/5`,
+          s.fatigue != null && `Fatigue ${s.fatigue}`,
+          s.soreness != null && `Soreness ${s.soreness}`,
+          s.stress != null && `Stress ${s.stress}`,
+          s.gps_distance_m != null && `Distance ${s.gps_distance_m} m`,
+          s.gps_hsr_m != null && `HSR ${s.gps_hsr_m} m`,
+        ].filter(Boolean);
+        return parts.length ? <p className="mt-1 text-xs text-muted-foreground">{parts.join(" · ")}</p> : null;
+      })()}
       {s.comment && <p className="mt-1.5 text-sm text-foreground">{s.comment}</p>}
     </li>
   );
