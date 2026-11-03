@@ -1,7 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { fallback, zodValidator } from "@tanstack/zod-adapter";
-import { z } from "zod";
 import { useMemo, useState } from "react";
 import { Lock, Plus, Search } from "lucide-react";
 import { Avatar } from "@/components/AppShell";
@@ -10,17 +8,14 @@ import { useMe } from "@/hooks/useAuth";
 import { allAthletesQuery, allInjuriesQuery, fmtDate, INJURY_CATEGORIES, PHASES } from "@/lib/data";
 import { BODY_REGIONS, filterInjuries, INJURY_STATUS } from "@/lib/injuries";
 
-const search = z.object({
-  q: fallback(z.string(), "").default(""),
-  status: fallback(z.string(), "active").default("active"),
-  category: fallback(z.string(), "all").default("all"),
-  region: fallback(z.string(), "all").default("all"),
-  phase: fallback(z.string(), "all").default("all"),
-  sort: fallback(z.string(), "date").default("date"),
+const str = (v: unknown, d: string) => (typeof v === "string" ? v : d);
+const validate = (s: Record<string, unknown>) => ({
+  q: str(s["q"], ""), status: str(s["status"], "active"), category: str(s["category"], "all"),
+  region: str(s["region"], "all"), phase: str(s["phase"], "all"), sort: str(s["sort"], "date"),
 });
 
 export const Route = createFileRoute("/_authenticated/injury-register")({
-  validateSearch: zodValidator(search),
+  validateSearch: validate,
   head: () => ({
     meta: [
       { title: "Injury Register | Football Rehab & Performance" },
