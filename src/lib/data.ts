@@ -54,6 +54,11 @@ export const athletesQuery = queryOptions({
 });
 export const injuriesQuery = queryOptions({
   queryKey: ["injuries"],
+  queryFn: () => all<Injury>(supabase.from("injuries").select("*").eq("archived", false).order("registered_on", { ascending: false })),
+});
+/** Injuries including archived ones (register + detail pages). */
+export const allInjuriesQuery = queryOptions({
+  queryKey: ["injuries", "all"],
   queryFn: () => all<Injury>(supabase.from("injuries").select("*").order("registered_on", { ascending: false })),
 });
 export const plansQuery = queryOptions({

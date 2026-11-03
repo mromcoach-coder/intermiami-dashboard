@@ -111,42 +111,69 @@ export type Database = {
       }
       injuries: {
         Row: {
+          archived: boolean
+          archived_at: string | null
           athlete_id: string
+          body_region: string | null
           category: string
+          cleared_at: string | null
+          cleared_by: string | null
           created_at: string
           created_by: string | null
           description: string | null
           expected_return: string | null
           id: string
+          injury_code: string
+          next_review: string | null
+          phase: string | null
           registered_on: string
           resolved_on: string | null
           responsible_staff: string | null
+          side: string | null
           status: string
         }
         Insert: {
+          archived?: boolean
+          archived_at?: string | null
           athlete_id: string
+          body_region?: string | null
           category: string
+          cleared_at?: string | null
+          cleared_by?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
           expected_return?: string | null
           id?: string
+          injury_code?: string
+          next_review?: string | null
+          phase?: string | null
           registered_on?: string
           resolved_on?: string | null
           responsible_staff?: string | null
+          side?: string | null
           status?: string
         }
         Update: {
+          archived?: boolean
+          archived_at?: string | null
           athlete_id?: string
+          body_region?: string | null
           category?: string
+          cleared_at?: string | null
+          cleared_by?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
           expected_return?: string | null
           id?: string
+          injury_code?: string
+          next_review?: string | null
+          phase?: string | null
           registered_on?: string
           resolved_on?: string | null
           responsible_staff?: string | null
+          side?: string | null
           status?: string
         }
         Relationships: [
@@ -155,6 +182,76 @@ export type Database = {
             columns: ["athlete_id"]
             isOneToOne: false
             referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      injury_clinical_notes: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          injury_id: string
+          note: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          injury_id: string
+          note: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          injury_id?: string
+          note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "injury_clinical_notes_injury_id_fkey"
+            columns: ["injury_id"]
+            isOneToOne: false
+            referencedRelation: "injuries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      injury_events: {
+        Row: {
+          actor: string | null
+          created_at: string
+          field: string
+          id: string
+          injury_id: string
+          new_value: string | null
+          old_value: string | null
+        }
+        Insert: {
+          actor?: string | null
+          created_at?: string
+          field: string
+          id?: string
+          injury_id: string
+          new_value?: string | null
+          old_value?: string | null
+        }
+        Update: {
+          actor?: string | null
+          created_at?: string
+          field?: string
+          id?: string
+          injury_id?: string
+          new_value?: string | null
+          old_value?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "injury_events_injury_id_fkey"
+            columns: ["injury_id"]
+            isOneToOne: false
+            referencedRelation: "injuries"
             referencedColumns: ["id"]
           },
         ]
@@ -351,6 +448,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
+          injury_id: string | null
           responsible_staff: string | null
           review_type: string
           scheduled_for: string
@@ -360,6 +458,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          injury_id?: string | null
           responsible_staff?: string | null
           review_type: string
           scheduled_for: string
@@ -369,6 +468,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          injury_id?: string | null
           responsible_staff?: string | null
           review_type?: string
           scheduled_for?: string
@@ -379,6 +479,13 @@ export type Database = {
             columns: ["athlete_id"]
             isOneToOne: false
             referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_injury_id_fkey"
+            columns: ["injury_id"]
+            isOneToOne: false
+            referencedRelation: "injuries"
             referencedColumns: ["id"]
           },
         ]
@@ -394,6 +501,7 @@ export type Database = {
           gps_distance_m: number | null
           gps_hsr_m: number | null
           id: string
+          injury_id: string | null
           location: string | null
           objective: string | null
           pain_post: number | null
@@ -419,6 +527,7 @@ export type Database = {
           gps_distance_m?: number | null
           gps_hsr_m?: number | null
           id?: string
+          injury_id?: string | null
           location?: string | null
           objective?: string | null
           pain_post?: number | null
@@ -444,6 +553,7 @@ export type Database = {
           gps_distance_m?: number | null
           gps_hsr_m?: number | null
           id?: string
+          injury_id?: string | null
           location?: string | null
           objective?: string | null
           pain_post?: number | null
@@ -465,6 +575,13 @@ export type Database = {
             columns: ["athlete_id"]
             isOneToOne: false
             referencedRelation: "athletes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sessions_injury_id_fkey"
+            columns: ["injury_id"]
+            isOneToOne: false
+            referencedRelation: "injuries"
             referencedColumns: ["id"]
           },
         ]
@@ -801,6 +918,7 @@ export type Database = {
       my_injury_summary: {
         Args: never
         Returns: {
+          body_region: string
           category: string
           expected_return: string
           id: string
