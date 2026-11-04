@@ -26,6 +26,7 @@ export const Route = createFileRoute("/_authenticated/injury-register_/$injuryId
   notFoundComponent: () => <NotFoundScreen title="Injury not found" />,
 });
 
+const REG = { q: "", status: "active", category: "all", region: "all", phase: "all", sort: "date" };
 const card = "rounded-2xl border border-border bg-card p-4 space-y-2";
 const h2 = "font-display text-base font-bold text-foreground";
 
@@ -65,7 +66,7 @@ function Page() {
       if (r.error) throw new Error(r.error.message);
       return kind;
     },
-    onSuccess: (k) => { qc.invalidateQueries(); toast.success("Saved"); if (k === "delete") nav({ to: "/injury-register" }); },
+    onSuccess: (k) => { qc.invalidateQueries(); toast.success("Saved"); if (k === "delete") nav({ to: "/injury-register", search: REG }); },
     onError: (e: Error) => toast.error(e.message),
   });
 
@@ -79,7 +80,7 @@ function Page() {
 
   return (
     <section className="space-y-4">
-      <Link to="/injury-register" className="inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" /> Injury Register</Link>
+      <Link to="/injury-register" search={REG} className="inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" /> Injury Register</Link>
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="flex-1 font-display text-xl font-bold text-foreground">{i.injury_code} · {i.category}</h1>
         {me?.isStaff && <button className={btn} onClick={() => setEditing(true)}>Edit</button>}

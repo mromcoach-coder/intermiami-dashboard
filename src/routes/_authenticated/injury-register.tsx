@@ -9,8 +9,7 @@ import { allAthletesQuery, allInjuriesQuery, fmtDate, INJURY_CATEGORIES, PHASES 
 import { BODY_REGIONS, filterInjuries, INJURY_STATUS } from "@/lib/injuries";
 
 const str = (v: unknown, d: string) => (typeof v === "string" ? v : d);
-type InjurySearch = { q?: string; status?: string; category?: string; region?: string; phase?: string; sort?: string };
-const validate = (s: Record<string, unknown>): Required<InjurySearch> & InjurySearch => ({
+const validate = (s: Record<string, unknown>) => ({
   q: str(s["q"], ""), status: str(s["status"], "active"), category: str(s["category"], "all"),
   region: str(s["region"], "all"), phase: str(s["phase"], "all"), sort: str(s["sort"], "date"),
 });
